@@ -8,7 +8,7 @@ import java.lang.annotation.Target;
 
 public interface Ord {
 
-  String VERSION = "1.17.1";
+  String VERSION = "1.17.2";
 
   @Target(ElementType.TYPE)
   @Retention(RetentionPolicy.RUNTIME)
@@ -980,7 +980,7 @@ public interface Ord {
   @interface Overlay {
     DocumentReference partOfDocument() default @DocumentReference(name = "ord-document");
 
-    String[] requiredFields() default {"ordId", "version", "releaseStatus", "visibility"};
+    String[] requiredFields() default {"ordId", "version", "releaseStatus", "visibility", "targets"};
 
     /** The ORD ID is a stable, globally unique ID for ORD resources or taxonomy.  It MUST be a valid [ORD ID](../concepts/identifiers.md#ord-id) of the appropriate ORD type. */
     String ordId() default "";
@@ -1000,13 +1000,19 @@ public interface Ord {
     /** Defines metadata access control - which categories of consumers are allowed to discover and access the resource and its metadata.  This controls who can see that the resource exists and retrieve its metadata level information. It does NOT control runtime access to the resource itself - that is managed separately through authentication and authorization mechanisms.  Use this to prevent exposing internal implementation details to inappropriate consumer audiences. */
     String visibility() default "";
 
+    /** Optional purpose of the resource definition produced by applying this overlay. This describes the output; `targets[].resourceDefinition.purpose` selects the input. If omitted, the output definition has no purpose. */
+    String purpose() default "";
+
     /** Defines the maturity level and stability commitment for the resource's API contract (interface, behavior, data models).  This indicates whether the resource may undergo backward-incompatible changes. It helps consumers understand the risk of depending on the resource and whether it's suitable for production use.  Note: This is independent of `visibility` and does not imply availability guarantees or SLAs - it concerns only the API contract stability.  See [Lifecycle](../concepts/versioning-and-lifecycle.md#lifecycle) and [Compatibility](../concepts/versioning-and-lifecycle.md#compatibility) for more details. */
     String releaseStatus() default "";
 
-    /** Optional list of API Resources whose definition files this overlay patches.  SHOULD be provided when the target resource is described in an ORD document accessible to the same aggregator, as it enables efficient indexing without requiring the aggregator to parse each overlay file. Use `relationType: ord:patches` to express the patching relationship.  May be omitted when the target resource is not described in an accessible ORD document, or when the overlay is cross-cutting and patches resources from multiple providers. */
+    /** Required explicit selection of the input resource definition patched by the referenced overlay files. MUST contain exactly one target so consumers can resolve the input from the ORD Document. If an overlay file also provides target metadata, it MUST identify the same input. */
+    OverlayResourceTarget[] targets() default {};
+
+    /** Optional legacy list of API Resources whose definition files this overlay patches. Consumers use the required `targets` entry for input-definition selection. Existing related-resource lists remain valid but do not replace that selection. Use `relationType: ord:patches` to express the patching relationship. */
     RelatedApiResource[] relatedApiResources() default {};
 
-    /** Optional list of Event Resources whose definition files this overlay patches.  SHOULD be provided when the target resource is described in an ORD document accessible to the same aggregator, as it enables efficient indexing without requiring the aggregator to parse each overlay file. Use `relationType: ord:patches` to express the patching relationship.  May be omitted when the target resource is not described in an accessible ORD document, or when the overlay is cross-cutting and patches resources from multiple providers. */
+    /** Optional legacy list of Event Resources whose definition files this overlay patches. Consumers use the required `targets` entry for input-definition selection. Existing related-resource lists remain valid but do not replace that selection. Use `relationType: ord:patches` to express the patching relationship. */
     RelatedEventResource[] relatedEventResources() default {};
 
     /** List of overlay definition files referenced by this ORD Overlay Resource. Each entry points to an overlay document that contains the actual patches. */
@@ -1039,8 +1045,37 @@ public interface Ord {
 
     /** The visibility states who is allowed to "see" and access the resource definition, in case it differs from the resource visibility.  If not given, the resource definition has the same visibility as the resource it describes. The visibility of a resource definition MUST be lower (more restrictive) than the visibility of the resource it describes. E.g. a public resource can have metadata definitions that are internal only. An internal resource can't declare to have a public metadata definition.  This makes it also possible to provide both a public and an internal metadata description of the resource, in case that some metadata must only be made accessible to internal consumers. */
     String visibility() default "";
+  }
 
-    /** Marks a resource definition as a *complementary* variant of the resource's default definition, for example an overlay, an AI-enriched variant, or an agent-security-permissions view. All entries in the definitions list, with or without `purpose`, MUST describe the same underlying resource; see the list property for the full modelling rules.  Together with `type` (or `customType`) and `visibility`, `purpose` forms the uniqueness key for entries in the definitions list.  MUST be a valid [Concept ID](../concepts/identifiers.md#concept-id). The `ord:` namespace is reserved for values standardized by the ORD specification itself; custom values MUST use a vendor- or product-specific namespace prefix (e.g. `foo.bar:my-purpose`). */
+  @Target(ElementType.TYPE)
+  @Retention(RetentionPolicy.RUNTIME)
+  @interface OverlayResourceTarget {
+
+    String[] requiredFields() default {"ordId", "resourceDefinition"};
+
+    /** ORD ID of the resource whose definition is patched. */
+    String ordId() default "";
+
+    /**  */
+    OverlayTargetResourceDefinition resourceDefinition() default @OverlayTargetResourceDefinition;
+  }
+
+  @Target(ElementType.TYPE)
+  @Retention(RetentionPolicy.RUNTIME)
+  @interface OverlayTargetResourceDefinition {
+
+    String[] requiredFields() default {"type", "mediaType", "visibility"};
+
+    /** Type of the input resource definition, using its resource-definition type vocabulary. */
+    String type() default "";
+
+    /** The [Media Type](https://www.iana.org/assignments/media-types/media-types.xhtml) of the definition serialization format. A consuming application can use this information to know which file format parser it needs to use. For example, for OpenAPI 3, it's valid to express the same definition in both YAML and JSON.  If no Media Type is registered for the referenced file, `text/plain` MAY be used for arbitrary plain-text and `application/octet-stream` for arbitrary binary data.  */
+    String mediaType() default "";
+
+    /** Required effective visibility of the input definition, including inheritance from its resource. MUST be provided explicitly; there is no default visibility for target selection. */
+    String visibility() default "";
+
+    /** Optional purpose of the input definition; omit to select a definition without a purpose. */
     String purpose() default "";
   }
 
