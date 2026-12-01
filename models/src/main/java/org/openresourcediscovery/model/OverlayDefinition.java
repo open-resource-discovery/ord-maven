@@ -13,7 +13,7 @@ import java.util.List;
  *
  */
 @JsonInclude(JsonInclude.Include.NON_NULL)
-@JsonPropertyOrder({"type", "mediaType", "url", "accessStrategies", "visibility", "purpose"})
+@JsonPropertyOrder({"type", "mediaType", "url", "accessStrategies", "visibility"})
 public class OverlayDefinition {
 
   /**
@@ -81,24 +81,6 @@ public class OverlayDefinition {
   @JsonPropertyDescription(
       "The visibility states who is allowed to \"see\" and access the resource definition, in case it differs from the resource visibility.\n\nIf not given, the resource definition has the same visibility as the resource it describes.\nThe visibility of a resource definition MUST be lower (more restrictive) than the visibility of the resource it describes.\nE.g. a public resource can have metadata definitions that are internal only. An internal resource can't declare to have a public metadata definition.\n\nThis makes it also possible to provide both a public and an internal metadata description of the resource,\nin case that some metadata must only be made accessible to internal consumers.")
   private String visibility;
-  /**
-   * Marks a resource definition as a *complementary* variant of the resource's default definition,
-   * for example an overlay, an AI-enriched variant, or an agent-security-permissions view.
-   * All entries in the definitions list, with or without `purpose`, MUST describe the same
-   * underlying resource; see the list property for the full modelling rules.
-   *
-   * Together with `type` (or `customType`) and `visibility`, `purpose` forms the uniqueness
-   * key for entries in the definitions list.
-   *
-   * MUST be a valid [Concept ID](../concepts/identifiers.md#concept-id). The `ord:` namespace is reserved for
-   * values standardized by the ORD specification itself; custom values MUST use a vendor- or
-   * product-specific namespace prefix (e.g. `foo.bar:my-purpose`).
-   *
-   */
-  @JsonProperty("purpose")
-  @JsonPropertyDescription(
-      "Marks a resource definition as a *complementary* variant of the resource's default definition,\nfor example an overlay, an AI-enriched variant, or an agent-security-permissions view.\nAll entries in the definitions list, with or without `purpose`, MUST describe the same\nunderlying resource; see the list property for the full modelling rules.\n\nTogether with `type` (or `customType`) and `visibility`, `purpose` forms the uniqueness\nkey for entries in the definitions list.\n\nMUST be a valid [Concept ID](../concepts/identifiers.md#concept-id). The `ord:` namespace is reserved for\nvalues standardized by the ORD specification itself; custom values MUST use a vendor- or\nproduct-specific namespace prefix (e.g. `foo.bar:my-purpose`).")
-  private String purpose;
 
   /**
    * Type of the overlay definition
@@ -267,49 +249,6 @@ public class OverlayDefinition {
     return this;
   }
 
-  /**
-   * Marks a resource definition as a *complementary* variant of the resource's default definition,
-   * for example an overlay, an AI-enriched variant, or an agent-security-permissions view.
-   * All entries in the definitions list, with or without `purpose`, MUST describe the same
-   * underlying resource; see the list property for the full modelling rules.
-   *
-   * Together with `type` (or `customType`) and `visibility`, `purpose` forms the uniqueness
-   * key for entries in the definitions list.
-   *
-   * MUST be a valid [Concept ID](../concepts/identifiers.md#concept-id). The `ord:` namespace is reserved for
-   * values standardized by the ORD specification itself; custom values MUST use a vendor- or
-   * product-specific namespace prefix (e.g. `foo.bar:my-purpose`).
-   *
-   */
-  @JsonProperty("purpose")
-  public String getPurpose() {
-    return purpose;
-  }
-
-  /**
-   * Marks a resource definition as a *complementary* variant of the resource's default definition,
-   * for example an overlay, an AI-enriched variant, or an agent-security-permissions view.
-   * All entries in the definitions list, with or without `purpose`, MUST describe the same
-   * underlying resource; see the list property for the full modelling rules.
-   *
-   * Together with `type` (or `customType`) and `visibility`, `purpose` forms the uniqueness
-   * key for entries in the definitions list.
-   *
-   * MUST be a valid [Concept ID](../concepts/identifiers.md#concept-id). The `ord:` namespace is reserved for
-   * values standardized by the ORD specification itself; custom values MUST use a vendor- or
-   * product-specific namespace prefix (e.g. `foo.bar:my-purpose`).
-   *
-   */
-  @JsonProperty("purpose")
-  public void setPurpose(String purpose) {
-    this.purpose = purpose;
-  }
-
-  public OverlayDefinition withPurpose(String purpose) {
-    this.purpose = purpose;
-    return this;
-  }
-
   @Override
   public String toString() {
     StringBuilder sb = new StringBuilder();
@@ -337,10 +276,6 @@ public class OverlayDefinition {
     sb.append('=');
     sb.append(((this.visibility == null) ? "<null>" : this.visibility));
     sb.append(',');
-    sb.append("purpose");
-    sb.append('=');
-    sb.append(((this.purpose == null) ? "<null>" : this.purpose));
-    sb.append(',');
     if (sb.charAt((sb.length() - 1)) == ',') {
       sb.setCharAt((sb.length() - 1), ']');
     } else {
@@ -356,7 +291,6 @@ public class OverlayDefinition {
     result = ((result * 31) + ((this.mediaType == null) ? 0 : this.mediaType.hashCode()));
     result = ((result * 31) + ((this.type == null) ? 0 : this.type.hashCode()));
     result = ((result * 31) + ((this.visibility == null) ? 0 : this.visibility.hashCode()));
-    result = ((result * 31) + ((this.purpose == null) ? 0 : this.purpose.hashCode()));
     result = ((result * 31) + ((this.url == null) ? 0 : this.url.hashCode()));
     return result;
   }
@@ -370,18 +304,14 @@ public class OverlayDefinition {
       return false;
     }
     OverlayDefinition rhs = ((OverlayDefinition) other);
-    return (((((((this.accessStrategies == rhs.accessStrategies)
-                            || ((this.accessStrategies != null)
-                                && this.accessStrategies.equals(rhs.accessStrategies)))
-                        && ((this.mediaType == rhs.mediaType)
-                            || ((this.mediaType != null)
-                                && this.mediaType.equals(rhs.mediaType))))
-                    && ((this.type == rhs.type)
-                        || ((this.type != null) && this.type.equals(rhs.type))))
-                && ((this.visibility == rhs.visibility)
-                    || ((this.visibility != null) && this.visibility.equals(rhs.visibility))))
-            && ((this.purpose == rhs.purpose)
-                || ((this.purpose != null) && this.purpose.equals(rhs.purpose))))
+    return ((((((this.accessStrategies == rhs.accessStrategies)
+                        || ((this.accessStrategies != null)
+                            && this.accessStrategies.equals(rhs.accessStrategies)))
+                    && ((this.mediaType == rhs.mediaType)
+                        || ((this.mediaType != null) && this.mediaType.equals(rhs.mediaType))))
+                && ((this.type == rhs.type) || ((this.type != null) && this.type.equals(rhs.type))))
+            && ((this.visibility == rhs.visibility)
+                || ((this.visibility != null) && this.visibility.equals(rhs.visibility))))
         && ((this.url == rhs.url) || ((this.url != null) && this.url.equals(rhs.url))));
   }
 }

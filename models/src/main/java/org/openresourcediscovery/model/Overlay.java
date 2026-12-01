@@ -13,8 +13,9 @@ import java.util.List;
  * An Overlay Resource is a standalone, versioned resource that references a metadata patch file.
  * Overlays enrich / patch resource definition files (e.g. OpenAPI) without modifying the originals, e.g. to add AI-optimized descriptions, apply governance annotations, or adapt definitions for a specific audience / purpose.
  *
- * Use an Overlay Resource for overlays that serve a different concern or audience than the original metadata — such as AI enrichment, governance annotations, or audience-specific adaptations — and are managed independently or applied across multiple resources.
- * For producer-owned overlays that belong to a single resource, they SHOULD instead be attached directly as a `resourceDefinitions` entry with `type: ord:overlay:v1`.
+ * Use an Overlay Resource for independently managed enrichment, governance annotations, or audience-specific adaptations.
+ * New overlay publications SHOULD use an Overlay Resource, including producer-owned overlays that patch a single resource.
+ * Attaching overlays as API or Event resource definitions is deprecated; existing publications remain valid.
  *
  */
 @JsonInclude(JsonInclude.Include.NON_NULL)
@@ -25,7 +26,9 @@ import java.util.List;
   "version",
   "lastUpdate",
   "visibility",
+  "purpose",
   "releaseStatus",
+  "targets",
   "relatedApiResources",
   "relatedEventResources",
   "definitions",
@@ -123,6 +126,16 @@ public class Overlay {
       "Defines metadata access control - which categories of consumers are allowed to discover and access the resource and its metadata.\n\nThis controls who can see that the resource exists and retrieve its metadata level information.\nIt does NOT control runtime access to the resource itself - that is managed separately through authentication and authorization mechanisms.\n\nUse this to prevent exposing internal implementation details to inappropriate consumer audiences.")
   private String visibility;
   /**
+   * Optional purpose of the resource definition produced by applying this overlay.
+   * This describes the output; `targets[].resourceDefinition.purpose` selects the input.
+   * If omitted, the output definition has no purpose.
+   *
+   */
+  @JsonProperty("purpose")
+  @JsonPropertyDescription(
+      "Optional purpose of the resource definition produced by applying this overlay.\nThis describes the output; `targets[].resourceDefinition.purpose` selects the input.\nIf omitted, the output definition has no purpose.")
+  private String purpose;
+  /**
    * Defines the maturity level and stability commitment for the resource's API contract (interface, behavior, data models).
    *
    * This indicates whether the resource may undergo backward-incompatible changes. It helps consumers understand the risk
@@ -139,34 +152,37 @@ public class Overlay {
       "Defines the maturity level and stability commitment for the resource's API contract (interface, behavior, data models).\n\nThis indicates whether the resource may undergo backward-incompatible changes. It helps consumers understand the risk\nof depending on the resource and whether it's suitable for production use.\n\nNote: This is independent of `visibility` and does not imply availability guarantees or SLAs - it concerns only the API contract stability.\n\nSee [Lifecycle](../concepts/versioning-and-lifecycle.md#lifecycle) and [Compatibility](../concepts/versioning-and-lifecycle.md#compatibility) for more details.")
   private String releaseStatus;
   /**
-   * Optional list of API Resources whose definition files this overlay patches.
+   * Required explicit selection of the input resource definition patched by the referenced overlay files.
+   * MUST contain exactly one target so consumers can resolve the input from the ORD Document.
+   * If an overlay file also provides target metadata, it MUST identify the same input.
+   * (Required)
    *
-   * SHOULD be provided when the target resource is described in an ORD document accessible to the same aggregator,
-   * as it enables efficient indexing without requiring the aggregator to parse each overlay file.
+   */
+  @JsonProperty("targets")
+  @JsonPropertyDescription(
+      "Required explicit selection of the input resource definition patched by the referenced overlay files.\nMUST contain exactly one target so consumers can resolve the input from the ORD Document.\nIf an overlay file also provides target metadata, it MUST identify the same input.")
+  private List<OverlayResourceTarget> targets;
+  /**
+   * Optional legacy list of API Resources whose definition files this overlay patches.
+   * Consumers use the required `targets` entry for input-definition selection.
+   * Existing related-resource lists remain valid but do not replace that selection.
    * Use `relationType: ord:patches` to express the patching relationship.
-   *
-   * May be omitted when the target resource is not described in an accessible ORD document,
-   * or when the overlay is cross-cutting and patches resources from multiple providers.
    *
    */
   @JsonProperty("relatedApiResources")
   @JsonPropertyDescription(
-      "Optional list of API Resources whose definition files this overlay patches.\n\nSHOULD be provided when the target resource is described in an ORD document accessible to the same aggregator,\nas it enables efficient indexing without requiring the aggregator to parse each overlay file.\nUse `relationType: ord:patches` to express the patching relationship.\n\nMay be omitted when the target resource is not described in an accessible ORD document,\nor when the overlay is cross-cutting and patches resources from multiple providers.")
+      "Optional legacy list of API Resources whose definition files this overlay patches.\nConsumers use the required `targets` entry for input-definition selection.\nExisting related-resource lists remain valid but do not replace that selection.\nUse `relationType: ord:patches` to express the patching relationship.")
   private List<RelatedApiResource> relatedApiResources;
   /**
-   * Optional list of Event Resources whose definition files this overlay patches.
-   *
-   * SHOULD be provided when the target resource is described in an ORD document accessible to the same aggregator,
-   * as it enables efficient indexing without requiring the aggregator to parse each overlay file.
+   * Optional legacy list of Event Resources whose definition files this overlay patches.
+   * Consumers use the required `targets` entry for input-definition selection.
+   * Existing related-resource lists remain valid but do not replace that selection.
    * Use `relationType: ord:patches` to express the patching relationship.
-   *
-   * May be omitted when the target resource is not described in an accessible ORD document,
-   * or when the overlay is cross-cutting and patches resources from multiple providers.
    *
    */
   @JsonProperty("relatedEventResources")
   @JsonPropertyDescription(
-      "Optional list of Event Resources whose definition files this overlay patches.\n\nSHOULD be provided when the target resource is described in an ORD document accessible to the same aggregator,\nas it enables efficient indexing without requiring the aggregator to parse each overlay file.\nUse `relationType: ord:patches` to express the patching relationship.\n\nMay be omitted when the target resource is not described in an accessible ORD document,\nor when the overlay is cross-cutting and patches resources from multiple providers.")
+      "Optional legacy list of Event Resources whose definition files this overlay patches.\nConsumers use the required `targets` entry for input-definition selection.\nExisting related-resource lists remain valid but do not replace that selection.\nUse `relationType: ord:patches` to express the patching relationship.")
   private List<RelatedEventResource> relatedEventResources;
   /**
    * List of overlay definition files referenced by this ORD Overlay Resource.
@@ -203,10 +219,9 @@ public class Overlay {
    * If multiple parties rely on the existence of certain label information,
    * standardization through ORD SHOULD be preferred.
    *
-   * All labels attached to a `Package` will be inherited to the resources they contain.
-   * Duplicate labels will be merged by the ORD aggregator according to the following rules:
-   * * Values of the same label key will be merged.
-   * * Duplicate values of the same label key will be removed.
+   * Labels apply only to the ORD object on which they are published.
+   * An ORD aggregator MUST NOT inherit labels attached to a `Package` to the resources it contains.
+   * To apply a label to a resource, the provider must publish it directly on that resource.
    *
    * **RECOMMENDATION**: Use a [Concept ID](../concepts/identifiers.md#concept-id) as the label key to indicate ownership and avoid naming conflicts.
    * The namespace in the Concept ID clearly identifies who owns and defines the label's semantics.
@@ -214,7 +229,7 @@ public class Overlay {
    */
   @JsonProperty("labels")
   @JsonPropertyDescription(
-      "Generic key-value labels that can be applied to most ORD information.\nThey are defined as an object that may have arbitrary keys.\nThe value of a key is an array of strings.\n\nLabels can be used to attach technical information that cannot be expressed natively in ORD.\nAn ORD aggregator should allow to categorize and query information based on the labels provided.\n\nTo learn more about the concept, see [Labels](../concepts/grouping-and-bundling#labels).\n\nIf multiple parties rely on the existence of certain label information,\nstandardization through ORD SHOULD be preferred.\n\nAll labels attached to a `Package` will be inherited to the resources they contain.\nDuplicate labels will be merged by the ORD aggregator according to the following rules:\n* Values of the same label key will be merged.\n* Duplicate values of the same label key will be removed.\n\n**RECOMMENDATION**: Use a [Concept ID](../concepts/identifiers.md#concept-id) as the label key to indicate ownership and avoid naming conflicts.\nThe namespace in the Concept ID clearly identifies who owns and defines the label's semantics.")
+      "Generic key-value labels that can be applied to most ORD information.\nThey are defined as an object that may have arbitrary keys.\nThe value of a key is an array of strings.\n\nLabels can be used to attach technical information that cannot be expressed natively in ORD.\nAn ORD aggregator should allow to categorize and query information based on the labels provided.\n\nTo learn more about the concept, see [Labels](../concepts/grouping-and-bundling#labels).\n\nIf multiple parties rely on the existence of certain label information,\nstandardization through ORD SHOULD be preferred.\n\nLabels apply only to the ORD object on which they are published.\nAn ORD aggregator MUST NOT inherit labels attached to a `Package` to the resources it contains.\nTo apply a label to a resource, the provider must publish it directly on that resource.\n\n**RECOMMENDATION**: Use a [Concept ID](../concepts/identifiers.md#concept-id) as the label key to indicate ownership and avoid naming conflicts.\nThe namespace in the Concept ID clearly identifies who owns and defines the label's semantics.")
   private Labels labels;
 
   /**
@@ -438,6 +453,33 @@ public class Overlay {
   }
 
   /**
+   * Optional purpose of the resource definition produced by applying this overlay.
+   * This describes the output; `targets[].resourceDefinition.purpose` selects the input.
+   * If omitted, the output definition has no purpose.
+   *
+   */
+  @JsonProperty("purpose")
+  public String getPurpose() {
+    return purpose;
+  }
+
+  /**
+   * Optional purpose of the resource definition produced by applying this overlay.
+   * This describes the output; `targets[].resourceDefinition.purpose` selects the input.
+   * If omitted, the output definition has no purpose.
+   *
+   */
+  @JsonProperty("purpose")
+  public void setPurpose(String purpose) {
+    this.purpose = purpose;
+  }
+
+  public Overlay withPurpose(String purpose) {
+    this.purpose = purpose;
+    return this;
+  }
+
+  /**
    * Defines the maturity level and stability commitment for the resource's API contract (interface, behavior, data models).
    *
    * This indicates whether the resource may undergo backward-incompatible changes. It helps consumers understand the risk
@@ -477,14 +519,39 @@ public class Overlay {
   }
 
   /**
-   * Optional list of API Resources whose definition files this overlay patches.
+   * Required explicit selection of the input resource definition patched by the referenced overlay files.
+   * MUST contain exactly one target so consumers can resolve the input from the ORD Document.
+   * If an overlay file also provides target metadata, it MUST identify the same input.
+   * (Required)
    *
-   * SHOULD be provided when the target resource is described in an ORD document accessible to the same aggregator,
-   * as it enables efficient indexing without requiring the aggregator to parse each overlay file.
+   */
+  @JsonProperty("targets")
+  public List<OverlayResourceTarget> getTargets() {
+    return targets;
+  }
+
+  /**
+   * Required explicit selection of the input resource definition patched by the referenced overlay files.
+   * MUST contain exactly one target so consumers can resolve the input from the ORD Document.
+   * If an overlay file also provides target metadata, it MUST identify the same input.
+   * (Required)
+   *
+   */
+  @JsonProperty("targets")
+  public void setTargets(List<OverlayResourceTarget> targets) {
+    this.targets = targets;
+  }
+
+  public Overlay withTargets(List<OverlayResourceTarget> targets) {
+    this.targets = targets;
+    return this;
+  }
+
+  /**
+   * Optional legacy list of API Resources whose definition files this overlay patches.
+   * Consumers use the required `targets` entry for input-definition selection.
+   * Existing related-resource lists remain valid but do not replace that selection.
    * Use `relationType: ord:patches` to express the patching relationship.
-   *
-   * May be omitted when the target resource is not described in an accessible ORD document,
-   * or when the overlay is cross-cutting and patches resources from multiple providers.
    *
    */
   @JsonProperty("relatedApiResources")
@@ -493,14 +560,10 @@ public class Overlay {
   }
 
   /**
-   * Optional list of API Resources whose definition files this overlay patches.
-   *
-   * SHOULD be provided when the target resource is described in an ORD document accessible to the same aggregator,
-   * as it enables efficient indexing without requiring the aggregator to parse each overlay file.
+   * Optional legacy list of API Resources whose definition files this overlay patches.
+   * Consumers use the required `targets` entry for input-definition selection.
+   * Existing related-resource lists remain valid but do not replace that selection.
    * Use `relationType: ord:patches` to express the patching relationship.
-   *
-   * May be omitted when the target resource is not described in an accessible ORD document,
-   * or when the overlay is cross-cutting and patches resources from multiple providers.
    *
    */
   @JsonProperty("relatedApiResources")
@@ -514,14 +577,10 @@ public class Overlay {
   }
 
   /**
-   * Optional list of Event Resources whose definition files this overlay patches.
-   *
-   * SHOULD be provided when the target resource is described in an ORD document accessible to the same aggregator,
-   * as it enables efficient indexing without requiring the aggregator to parse each overlay file.
+   * Optional legacy list of Event Resources whose definition files this overlay patches.
+   * Consumers use the required `targets` entry for input-definition selection.
+   * Existing related-resource lists remain valid but do not replace that selection.
    * Use `relationType: ord:patches` to express the patching relationship.
-   *
-   * May be omitted when the target resource is not described in an accessible ORD document,
-   * or when the overlay is cross-cutting and patches resources from multiple providers.
    *
    */
   @JsonProperty("relatedEventResources")
@@ -530,14 +589,10 @@ public class Overlay {
   }
 
   /**
-   * Optional list of Event Resources whose definition files this overlay patches.
-   *
-   * SHOULD be provided when the target resource is described in an ORD document accessible to the same aggregator,
-   * as it enables efficient indexing without requiring the aggregator to parse each overlay file.
+   * Optional legacy list of Event Resources whose definition files this overlay patches.
+   * Consumers use the required `targets` entry for input-definition selection.
+   * Existing related-resource lists remain valid but do not replace that selection.
    * Use `relationType: ord:patches` to express the patching relationship.
-   *
-   * May be omitted when the target resource is not described in an accessible ORD document,
-   * or when the overlay is cross-cutting and patches resources from multiple providers.
    *
    */
   @JsonProperty("relatedEventResources")
@@ -619,10 +674,9 @@ public class Overlay {
    * If multiple parties rely on the existence of certain label information,
    * standardization through ORD SHOULD be preferred.
    *
-   * All labels attached to a `Package` will be inherited to the resources they contain.
-   * Duplicate labels will be merged by the ORD aggregator according to the following rules:
-   * * Values of the same label key will be merged.
-   * * Duplicate values of the same label key will be removed.
+   * Labels apply only to the ORD object on which they are published.
+   * An ORD aggregator MUST NOT inherit labels attached to a `Package` to the resources it contains.
+   * To apply a label to a resource, the provider must publish it directly on that resource.
    *
    * **RECOMMENDATION**: Use a [Concept ID](../concepts/identifiers.md#concept-id) as the label key to indicate ownership and avoid naming conflicts.
    * The namespace in the Concept ID clearly identifies who owns and defines the label's semantics.
@@ -648,10 +702,9 @@ public class Overlay {
    * If multiple parties rely on the existence of certain label information,
    * standardization through ORD SHOULD be preferred.
    *
-   * All labels attached to a `Package` will be inherited to the resources they contain.
-   * Duplicate labels will be merged by the ORD aggregator according to the following rules:
-   * * Values of the same label key will be merged.
-   * * Duplicate values of the same label key will be removed.
+   * Labels apply only to the ORD object on which they are published.
+   * An ORD aggregator MUST NOT inherit labels attached to a `Package` to the resources it contains.
+   * To apply a label to a resource, the provider must publish it directly on that resource.
    *
    * **RECOMMENDATION**: Use a [Concept ID](../concepts/identifiers.md#concept-id) as the label key to indicate ownership and avoid naming conflicts.
    * The namespace in the Concept ID clearly identifies who owns and defines the label's semantics.
@@ -698,9 +751,17 @@ public class Overlay {
     sb.append('=');
     sb.append(((this.visibility == null) ? "<null>" : this.visibility));
     sb.append(',');
+    sb.append("purpose");
+    sb.append('=');
+    sb.append(((this.purpose == null) ? "<null>" : this.purpose));
+    sb.append(',');
     sb.append("releaseStatus");
     sb.append('=');
     sb.append(((this.releaseStatus == null) ? "<null>" : this.releaseStatus));
+    sb.append(',');
+    sb.append("targets");
+    sb.append('=');
+    sb.append(((this.targets == null) ? "<null>" : this.targets));
     sb.append(',');
     sb.append("relatedApiResources");
     sb.append('=');
@@ -733,18 +794,20 @@ public class Overlay {
   @Override
   public int hashCode() {
     int result = 1;
-    result = ((result * 31) + ((this.relatedEventResources == null) ? 0 : this.relatedEventResources.hashCode()));
     result = ((result * 31) + ((this.visibility == null) ? 0 : this.visibility.hashCode()));
-    result = ((result * 31) + ((this.lastUpdate == null) ? 0 : this.lastUpdate.hashCode()));
-    result = ((result * 31) + ((this.releaseStatus == null) ? 0 : this.releaseStatus.hashCode()));
+    result = ((result * 31) + ((this.purpose == null) ? 0 : this.purpose.hashCode()));
     result = ((result * 31) + ((this.description == null) ? 0 : this.description.hashCode()));
     result = ((result * 31) + ((this.relatedApiResources == null) ? 0 : this.relatedApiResources.hashCode()));
     result = ((result * 31) + ((this.title == null) ? 0 : this.title.hashCode()));
     result = ((result * 31) + ((this.ordId == null) ? 0 : this.ordId.hashCode()));
     result = ((result * 31) + ((this.version == null) ? 0 : this.version.hashCode()));
-    result = ((result * 31) + ((this.definitions == null) ? 0 : this.definitions.hashCode()));
+    result = ((result * 31) + ((this.targets == null) ? 0 : this.targets.hashCode()));
     result = ((result * 31) + ((this.tags == null) ? 0 : this.tags.hashCode()));
     result = ((result * 31) + ((this.labels == null) ? 0 : this.labels.hashCode()));
+    result = ((result * 31) + ((this.relatedEventResources == null) ? 0 : this.relatedEventResources.hashCode()));
+    result = ((result * 31) + ((this.lastUpdate == null) ? 0 : this.lastUpdate.hashCode()));
+    result = ((result * 31) + ((this.releaseStatus == null) ? 0 : this.releaseStatus.hashCode()));
+    result = ((result * 31) + ((this.definitions == null) ? 0 : this.definitions.hashCode()));
     return result;
   }
 
@@ -757,56 +820,73 @@ public class Overlay {
       return false;
     }
     Overlay rhs = ((Overlay) other);
-    return (((((((((((((this.relatedEventResources == rhs.relatedEventResources)
+    return (((((((((((((((this.visibility == rhs.visibility)
+                                                            || ((this
+                                                                        .visibility
+                                                                    != null)
+                                                                && this
+                                                                    .visibility
+                                                                    .equals(
+                                                                        rhs.visibility)))
+                                                        && ((this
+                                                                    .purpose
+                                                                == rhs.purpose)
+                                                            || ((this
+                                                                        .purpose
+                                                                    != null)
+                                                                && this
+                                                                    .purpose
+                                                                    .equals(
+                                                                        rhs.purpose))))
+                                                    && ((this
+                                                                .description
+                                                            == rhs.description)
+                                                        || ((this
+                                                                    .description
+                                                                != null)
+                                                            && this
+                                                                .description
+                                                                .equals(
+                                                                    rhs.description))))
+                                                && ((this
+                                                            .relatedApiResources
+                                                        == rhs.relatedApiResources)
                                                     || ((this
-                                                                .relatedEventResources
+                                                                .relatedApiResources
                                                             != null)
                                                         && this
-                                                            .relatedEventResources
+                                                            .relatedApiResources
                                                             .equals(
-                                                                rhs.relatedEventResources)))
-                                                && ((this.visibility
-                                                        == rhs.visibility)
-                                                    || ((this
-                                                                .visibility
-                                                            != null)
-                                                        && this
-                                                            .visibility
-                                                            .equals(
-                                                                rhs.visibility))))
-                                            && ((this.lastUpdate
-                                                    == rhs.lastUpdate)
-                                                || ((this.lastUpdate
-                                                        != null)
-                                                    && this
-                                                        .lastUpdate
+                                                                rhs.relatedApiResources))))
+                                            && ((this.title == rhs.title)
+                                                || ((this.title != null)
+                                                    && this.title
                                                         .equals(
-                                                            rhs.lastUpdate))))
-                                        && ((this.releaseStatus
-                                                == rhs.releaseStatus)
-                                            || ((this.releaseStatus != null)
-                                                && this.releaseStatus
-                                                    .equals(
-                                                        rhs.releaseStatus))))
-                                    && ((this.description == rhs.description)
-                                        || ((this.description != null)
-                                            && this.description.equals(
-                                                rhs.description))))
-                                && ((this.relatedApiResources
-                                        == rhs.relatedApiResources)
-                                    || ((this.relatedApiResources != null)
-                                        && this.relatedApiResources.equals(
-                                            rhs.relatedApiResources))))
-                            && ((this.title == rhs.title)
-                                || ((this.title != null)
-                                    && this.title.equals(rhs.title))))
-                        && ((this.ordId == rhs.ordId)
-                            || ((this.ordId != null) && this.ordId.equals(rhs.ordId))))
-                    && ((this.version == rhs.version)
-                        || ((this.version != null) && this.version.equals(rhs.version))))
-                && ((this.definitions == rhs.definitions)
-                    || ((this.definitions != null) && this.definitions.equals(rhs.definitions))))
-            && ((this.tags == rhs.tags) || ((this.tags != null) && this.tags.equals(rhs.tags))))
-        && ((this.labels == rhs.labels) || ((this.labels != null) && this.labels.equals(rhs.labels))));
+                                                            rhs.title))))
+                                        && ((this.ordId == rhs.ordId)
+                                            || ((this.ordId != null)
+                                                && this.ordId.equals(
+                                                    rhs.ordId))))
+                                    && ((this.version == rhs.version)
+                                        || ((this.version != null)
+                                            && this.version.equals(
+                                                rhs.version))))
+                                && ((this.targets == rhs.targets)
+                                    || ((this.targets != null)
+                                        && this.targets.equals(rhs.targets))))
+                            && ((this.tags == rhs.tags)
+                                || ((this.tags != null) && this.tags.equals(rhs.tags))))
+                        && ((this.labels == rhs.labels)
+                            || ((this.labels != null) && this.labels.equals(rhs.labels))))
+                    && ((this.relatedEventResources == rhs.relatedEventResources)
+                        || ((this.relatedEventResources != null)
+                            && this.relatedEventResources.equals(
+                                rhs.relatedEventResources))))
+                && ((this.lastUpdate == rhs.lastUpdate)
+                    || ((this.lastUpdate != null) && this.lastUpdate.equals(rhs.lastUpdate))))
+            && ((this.releaseStatus == rhs.releaseStatus)
+                || ((this.releaseStatus != null) && this.releaseStatus.equals(rhs.releaseStatus))))
+        && ((this.definitions == rhs.definitions)
+            || ((this.definitions != null) && this.definitions.equals(rhs.definitions))));
   }
 }
