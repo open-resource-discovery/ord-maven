@@ -32,9 +32,9 @@
   },
   "allowScripts": {},
   "overrides": {
-    "minimatch@>=7.0.0 <11.0.1": "11.0.9",
+    "minimatch@>=7.0.0 <11.0.10": "11.0.10",
     "@sap/eslint-config": {
-      "minimatch": "11.0.9"
+      "minimatch": "11.0.10"
     }
   }
 }
