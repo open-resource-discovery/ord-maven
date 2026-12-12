@@ -13,7 +13,7 @@
     "@open-resource-discovery/specification": "1.17.2",
     "@sap/eslint-config": "0.5.2",
     "eslint": "10.16.0",
-    "eslint-config-prettier": "10.1.9",
+    "eslint-config-prettier": "10.2.0",
     "prettier": "3.10.2",
     "ts-node": "10.9.2",
     "typescript": "6.0.3",
