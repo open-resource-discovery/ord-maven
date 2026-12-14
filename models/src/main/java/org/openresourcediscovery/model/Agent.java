@@ -277,7 +277,7 @@ public class Agent {
    * MUST be a valid reference to a [Product](#product) ORD ID.
    *
    * `partOfProducts` assigned to a `Package` are inherited by all ORD resources it contains.
-   * Resources that belong to a different product than their package can override this directly.
+   * Resource-level `partOfProducts` assignments MUST be merged with the inherited Package assignments without duplicates.
    *
    * Every ORD resource SHOULD be assigned to at least one product, either directly or inherited from its package.
    * Setting `partOfProducts` on the package is the preferred approach, as it propagates automatically to all contained resources.
@@ -285,7 +285,7 @@ public class Agent {
    */
   @JsonProperty("partOfProducts")
   @JsonPropertyDescription(
-      "List of products this package and its resources are a part of.\n\nMUST be a valid reference to a [Product](#product) ORD ID.\n\n`partOfProducts` assigned to a `Package` are inherited by all ORD resources it contains.\nResources that belong to a different product than their package can override this directly.\n\nEvery ORD resource SHOULD be assigned to at least one product, either directly or inherited from its package.\nSetting `partOfProducts` on the package is the preferred approach, as it propagates automatically to all contained resources.")
+      "List of products this package and its resources are a part of.\n\nMUST be a valid reference to a [Product](#product) ORD ID.\n\n`partOfProducts` assigned to a `Package` are inherited by all ORD resources it contains.\nResource-level `partOfProducts` assignments MUST be merged with the inherited Package assignments without duplicates.\n\nEvery ORD resource SHOULD be assigned to at least one product, either directly or inherited from its package.\nSetting `partOfProducts` on the package is the preferred approach, as it propagates automatically to all contained resources.")
   private List<String> partOfProducts;
   /**
    * Contains typically the organization that is responsible in the sense of RACI matrix for this ORD resource. This includes support and feature requests. It is maintained as correlation id to for example support components.
@@ -1028,7 +1028,7 @@ public class Agent {
    * MUST be a valid reference to a [Product](#product) ORD ID.
    *
    * `partOfProducts` assigned to a `Package` are inherited by all ORD resources it contains.
-   * Resources that belong to a different product than their package can override this directly.
+   * Resource-level `partOfProducts` assignments MUST be merged with the inherited Package assignments without duplicates.
    *
    * Every ORD resource SHOULD be assigned to at least one product, either directly or inherited from its package.
    * Setting `partOfProducts` on the package is the preferred approach, as it propagates automatically to all contained resources.
@@ -1045,7 +1045,7 @@ public class Agent {
    * MUST be a valid reference to a [Product](#product) ORD ID.
    *
    * `partOfProducts` assigned to a `Package` are inherited by all ORD resources it contains.
-   * Resources that belong to a different product than their package can override this directly.
+   * Resource-level `partOfProducts` assignments MUST be merged with the inherited Package assignments without duplicates.
    *
    * Every ORD resource SHOULD be assigned to at least one product, either directly or inherited from its package.
    * Setting `partOfProducts` on the package is the preferred approach, as it propagates automatically to all contained resources.
