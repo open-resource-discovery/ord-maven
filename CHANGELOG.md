@@ -6,9 +6,13 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 This project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html) rules.
 
 
+
 ## [unreleased]
 
-## [[0.14.0](https://github.com/open-resource-discovery/ord-maven/releases/tag/v0.14.0)] - 2026-11-11
+## [[0.14.0](https://github.com/open-resource-discovery/ord-maven/releases/tag/v0.14.0)] - 2026-12-14
+This release includes the changes below.
+
+## [[0.13.1](https://github.com/open-resource-discovery/ord-maven/releases/tag/v0.13.1)] - 2026-11-11
 This release includes the changes below.
 
 ## [[0.13.0](https://github.com/open-resource-discovery/ord-maven/releases/tag/v0.13.0)] - 2026-10-12
