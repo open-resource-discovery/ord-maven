@@ -129,7 +129,7 @@ jobs:
           checkout-enabled: false
           cache-enabled: false
       - name: Configure GPG key
-        uses: crazy-max/ghaction-import-gpg@2dc316deee8e90f13e1a351ab510b4d5bc0c82cd # v7.0.0
+        uses: crazy-max/ghaction-import-gpg@a5df6135843fedd691afbe38f541d68ee155b7fb # v7.1.0
         with:
           passphrase: ${{ secrets.MAVEN_GPG_PASSPHRASE }}
           gpg_private_key: ${{ secrets.MAVEN_GPG_SECRET_KEY }}
@@ -173,7 +173,7 @@ jobs:
         run: mvn versions:set -DgenerateBackupPoms=false -DnewVersion="${TARGET_RELEASE_VERSION}"
 
       - name: Configure GPG key
-        uses: crazy-max/ghaction-import-gpg@2dc316deee8e90f13e1a351ab510b4d5bc0c82cd # v7.0.0
+        uses: crazy-max/ghaction-import-gpg@a5df6135843fedd691afbe38f541d68ee155b7fb # v7.1.0
         with:
           passphrase: ${{ secrets.MAVEN_GPG_PASSPHRASE }}
           gpg_private_key: ${{ secrets.MAVEN_GPG_SECRET_KEY }}
