@@ -30,5 +30,11 @@
       "onFail": "error"
     }
   },
-  "allowScripts": {}
+  "allowScripts": {},
+  "overrides": {
+    "minimatch@>=7.0.0 <11.0.10": "11.0.10",
+    "@sap/eslint-config": {
+      "minimatch": "11.0.10"
+    }
+  }
 }
