@@ -86,7 +86,7 @@ public class DocumentSchema {
    * Optional [base URL](../index.md#base-url) of the ORD provider system instance that serves this document.
    *
    * Used to resolve relative URLs to [resource definition](../index.md#resource-definition) files and resource definition metadata file
-   * references within this document (e.g., `resourceDefinitions[].url`, `overlayDefinitions[].url`, `File.url`).
+   * references within this document (e.g., `resourceDefinitions[].url`, `overlays[].definitions[].url`, `File.url`).
    * This differs from `describedSystemInstance.baseUrl`, which is used for entry point URLs.
    *
    * It may differ from `describedSystemInstance.baseUrl` when an ORD provider describes another system on its behalf.
@@ -102,7 +102,7 @@ public class DocumentSchema {
    */
   @JsonProperty("baseUrl")
   @JsonPropertyDescription(
-      "Optional [base URL](../index.md#base-url) of the ORD provider system instance that serves this document.\n\nUsed to resolve relative URLs to [resource definition](../index.md#resource-definition) files and resource definition metadata file\nreferences within this document (e.g., `resourceDefinitions[].url`, `overlayDefinitions[].url`, `File.url`).\nThis differs from `describedSystemInstance.baseUrl`, which is used for entry point URLs.\n\nIt may differ from `describedSystemInstance.baseUrl` when an ORD provider describes another system on its behalf.\nIn the common case where the ORD provider and the described system are the same, both values are identical.\n\nThe `baseUrl` MUST NOT contain a trailing slash.\n\nThis property is particularly important in push, offline, and self-contained document scenarios,\nand REQUIRED when the provider and the described system differ.\n\nSee [Relative URL Resolution](../index.md#relative-url-resolution) for the full resolution order including fallbacks and backward-compatibility rules.")
+      "Optional [base URL](../index.md#base-url) of the ORD provider system instance that serves this document.\n\nUsed to resolve relative URLs to [resource definition](../index.md#resource-definition) files and resource definition metadata file\nreferences within this document (e.g., `resourceDefinitions[].url`, `overlays[].definitions[].url`, `File.url`).\nThis differs from `describedSystemInstance.baseUrl`, which is used for entry point URLs.\n\nIt may differ from `describedSystemInstance.baseUrl` when an ORD provider describes another system on its behalf.\nIn the common case where the ORD provider and the described system are the same, both values are identical.\n\nThe `baseUrl` MUST NOT contain a trailing slash.\n\nThis property is particularly important in push, offline, and self-contained document scenarios,\nand REQUIRED when the provider and the described system differ.\n\nSee [Relative URL Resolution](../index.md#relative-url-resolution) for the full resolution order including fallbacks and backward-compatibility rules.")
   private URI baseUrl;
   /**
    * With ORD it's possible to describe a system from a static or a dynamic [perspective](../index.md#perspectives) (for more details, follow the link).
@@ -246,13 +246,13 @@ public class DocumentSchema {
    * An ORD Overlay resource is a standalone, versioned resource that references an overlay document which patches
    * resource definitions (e.g. OpenAPI, AsyncAPI, OData CSDL) without modifying the originals.
    *
-   * For overlays that are tightly coupled to a single API or Event resource, consider attaching them directly
-   * as a `resourceDefinitions` entry with `type: ord:overlay:v1` instead.
+   * New overlay publications SHOULD use standalone Overlay Resources with patch files referenced through `definitions`.
+   * Attaching overlays as API or Event resource definitions is deprecated; existing publications remain valid.
    *
    */
   @JsonProperty("overlays")
   @JsonPropertyDescription(
-      "Array of all metadata overlays described in this ORD document.\n\nAn ORD Overlay resource is a standalone, versioned resource that references an overlay document which patches\nresource definitions (e.g. OpenAPI, AsyncAPI, OData CSDL) without modifying the originals.\n\nFor overlays that are tightly coupled to a single API or Event resource, consider attaching them directly\nas a `resourceDefinitions` entry with `type: ord:overlay:v1` instead.")
+      "Array of all metadata overlays described in this ORD document.\n\nAn ORD Overlay resource is a standalone, versioned resource that references an overlay document which patches\nresource definitions (e.g. OpenAPI, AsyncAPI, OData CSDL) without modifying the originals.\n\nNew overlay publications SHOULD use standalone Overlay Resources with patch files referenced through `definitions`.\nAttaching overlays as API or Event resource definitions is deprecated; existing publications remain valid.")
   private List<Overlay> overlays;
   /**
    * Array of all integration dependencies that are described in this ORD document.
@@ -398,7 +398,7 @@ public class DocumentSchema {
    * Optional [base URL](../index.md#base-url) of the ORD provider system instance that serves this document.
    *
    * Used to resolve relative URLs to [resource definition](../index.md#resource-definition) files and resource definition metadata file
-   * references within this document (e.g., `resourceDefinitions[].url`, `overlayDefinitions[].url`, `File.url`).
+   * references within this document (e.g., `resourceDefinitions[].url`, `overlays[].definitions[].url`, `File.url`).
    * This differs from `describedSystemInstance.baseUrl`, which is used for entry point URLs.
    *
    * It may differ from `describedSystemInstance.baseUrl` when an ORD provider describes another system on its behalf.
@@ -421,7 +421,7 @@ public class DocumentSchema {
    * Optional [base URL](../index.md#base-url) of the ORD provider system instance that serves this document.
    *
    * Used to resolve relative URLs to [resource definition](../index.md#resource-definition) files and resource definition metadata file
-   * references within this document (e.g., `resourceDefinitions[].url`, `overlayDefinitions[].url`, `File.url`).
+   * references within this document (e.g., `resourceDefinitions[].url`, `overlays[].definitions[].url`, `File.url`).
    * This differs from `describedSystemInstance.baseUrl`, which is used for entry point URLs.
    *
    * It may differ from `describedSystemInstance.baseUrl` when an ORD provider describes another system on its behalf.
@@ -826,8 +826,8 @@ public class DocumentSchema {
    * An ORD Overlay resource is a standalone, versioned resource that references an overlay document which patches
    * resource definitions (e.g. OpenAPI, AsyncAPI, OData CSDL) without modifying the originals.
    *
-   * For overlays that are tightly coupled to a single API or Event resource, consider attaching them directly
-   * as a `resourceDefinitions` entry with `type: ord:overlay:v1` instead.
+   * New overlay publications SHOULD use standalone Overlay Resources with patch files referenced through `definitions`.
+   * Attaching overlays as API or Event resource definitions is deprecated; existing publications remain valid.
    *
    */
   @JsonProperty("overlays")
@@ -841,8 +841,8 @@ public class DocumentSchema {
    * An ORD Overlay resource is a standalone, versioned resource that references an overlay document which patches
    * resource definitions (e.g. OpenAPI, AsyncAPI, OData CSDL) without modifying the originals.
    *
-   * For overlays that are tightly coupled to a single API or Event resource, consider attaching them directly
-   * as a `resourceDefinitions` entry with `type: ord:overlay:v1` instead.
+   * New overlay publications SHOULD use standalone Overlay Resources with patch files referenced through `definitions`.
+   * Attaching overlays as API or Event resource definitions is deprecated; existing publications remain valid.
    *
    */
   @JsonProperty("overlays")

@@ -259,7 +259,7 @@ public class Package {
    * MUST be a valid reference to a [Product](#product) ORD ID.
    *
    * `partOfProducts` assigned to a `Package` are inherited by all ORD resources it contains.
-   * Resources that belong to a different product than their package can override this directly.
+   * Resource-level `partOfProducts` assignments MUST be merged with the inherited Package assignments without duplicates.
    *
    * Every ORD resource SHOULD be assigned to at least one product, either directly or inherited from its package.
    * Setting `partOfProducts` on the package is the preferred approach, as it propagates automatically to all contained resources.
@@ -267,7 +267,7 @@ public class Package {
    */
   @JsonProperty("partOfProducts")
   @JsonPropertyDescription(
-      "List of products this package and its resources are a part of.\n\nMUST be a valid reference to a [Product](#product) ORD ID.\n\n`partOfProducts` assigned to a `Package` are inherited by all ORD resources it contains.\nResources that belong to a different product than their package can override this directly.\n\nEvery ORD resource SHOULD be assigned to at least one product, either directly or inherited from its package.\nSetting `partOfProducts` on the package is the preferred approach, as it propagates automatically to all contained resources.")
+      "List of products this package and its resources are a part of.\n\nMUST be a valid reference to a [Product](#product) ORD ID.\n\n`partOfProducts` assigned to a `Package` are inherited by all ORD resources it contains.\nResource-level `partOfProducts` assignments MUST be merged with the inherited Package assignments without duplicates.\n\nEvery ORD resource SHOULD be assigned to at least one product, either directly or inherited from its package.\nSetting `partOfProducts` on the package is the preferred approach, as it propagates automatically to all contained resources.")
   private List<String> partOfProducts;
   /**
    * List of countries that the Package resources are applicable to.
@@ -339,10 +339,9 @@ public class Package {
    * If multiple parties rely on the existence of certain label information,
    * standardization through ORD SHOULD be preferred.
    *
-   * All labels attached to a `Package` will be inherited to the resources they contain.
-   * Duplicate labels will be merged by the ORD aggregator according to the following rules:
-   * * Values of the same label key will be merged.
-   * * Duplicate values of the same label key will be removed.
+   * Labels apply only to the ORD object on which they are published.
+   * An ORD aggregator MUST NOT inherit labels attached to a `Package` to the resources it contains.
+   * To apply a label to a resource, the provider must publish it directly on that resource.
    *
    * **RECOMMENDATION**: Use a [Concept ID](../concepts/identifiers.md#concept-id) as the label key to indicate ownership and avoid naming conflicts.
    * The namespace in the Concept ID clearly identifies who owns and defines the label's semantics.
@@ -350,7 +349,7 @@ public class Package {
    */
   @JsonProperty("labels")
   @JsonPropertyDescription(
-      "Generic key-value labels that can be applied to most ORD information.\nThey are defined as an object that may have arbitrary keys.\nThe value of a key is an array of strings.\n\nLabels can be used to attach technical information that cannot be expressed natively in ORD.\nAn ORD aggregator should allow to categorize and query information based on the labels provided.\n\nTo learn more about the concept, see [Labels](../concepts/grouping-and-bundling#labels).\n\nIf multiple parties rely on the existence of certain label information,\nstandardization through ORD SHOULD be preferred.\n\nAll labels attached to a `Package` will be inherited to the resources they contain.\nDuplicate labels will be merged by the ORD aggregator according to the following rules:\n* Values of the same label key will be merged.\n* Duplicate values of the same label key will be removed.\n\n**RECOMMENDATION**: Use a [Concept ID](../concepts/identifiers.md#concept-id) as the label key to indicate ownership and avoid naming conflicts.\nThe namespace in the Concept ID clearly identifies who owns and defines the label's semantics.")
+      "Generic key-value labels that can be applied to most ORD information.\nThey are defined as an object that may have arbitrary keys.\nThe value of a key is an array of strings.\n\nLabels can be used to attach technical information that cannot be expressed natively in ORD.\nAn ORD aggregator should allow to categorize and query information based on the labels provided.\n\nTo learn more about the concept, see [Labels](../concepts/grouping-and-bundling#labels).\n\nIf multiple parties rely on the existence of certain label information,\nstandardization through ORD SHOULD be preferred.\n\nLabels apply only to the ORD object on which they are published.\nAn ORD aggregator MUST NOT inherit labels attached to a `Package` to the resources it contains.\nTo apply a label to a resource, the provider must publish it directly on that resource.\n\n**RECOMMENDATION**: Use a [Concept ID](../concepts/identifiers.md#concept-id) as the label key to indicate ownership and avoid naming conflicts.\nThe namespace in the Concept ID clearly identifies who owns and defines the label's semantics.")
   private Labels labels;
   /**
    * Documentation Labels
@@ -895,7 +894,7 @@ public class Package {
    * MUST be a valid reference to a [Product](#product) ORD ID.
    *
    * `partOfProducts` assigned to a `Package` are inherited by all ORD resources it contains.
-   * Resources that belong to a different product than their package can override this directly.
+   * Resource-level `partOfProducts` assignments MUST be merged with the inherited Package assignments without duplicates.
    *
    * Every ORD resource SHOULD be assigned to at least one product, either directly or inherited from its package.
    * Setting `partOfProducts` on the package is the preferred approach, as it propagates automatically to all contained resources.
@@ -912,7 +911,7 @@ public class Package {
    * MUST be a valid reference to a [Product](#product) ORD ID.
    *
    * `partOfProducts` assigned to a `Package` are inherited by all ORD resources it contains.
-   * Resources that belong to a different product than their package can override this directly.
+   * Resource-level `partOfProducts` assignments MUST be merged with the inherited Package assignments without duplicates.
    *
    * Every ORD resource SHOULD be assigned to at least one product, either directly or inherited from its package.
    * Setting `partOfProducts` on the package is the preferred approach, as it propagates automatically to all contained resources.
@@ -1088,10 +1087,9 @@ public class Package {
    * If multiple parties rely on the existence of certain label information,
    * standardization through ORD SHOULD be preferred.
    *
-   * All labels attached to a `Package` will be inherited to the resources they contain.
-   * Duplicate labels will be merged by the ORD aggregator according to the following rules:
-   * * Values of the same label key will be merged.
-   * * Duplicate values of the same label key will be removed.
+   * Labels apply only to the ORD object on which they are published.
+   * An ORD aggregator MUST NOT inherit labels attached to a `Package` to the resources it contains.
+   * To apply a label to a resource, the provider must publish it directly on that resource.
    *
    * **RECOMMENDATION**: Use a [Concept ID](../concepts/identifiers.md#concept-id) as the label key to indicate ownership and avoid naming conflicts.
    * The namespace in the Concept ID clearly identifies who owns and defines the label's semantics.
@@ -1117,10 +1115,9 @@ public class Package {
    * If multiple parties rely on the existence of certain label information,
    * standardization through ORD SHOULD be preferred.
    *
-   * All labels attached to a `Package` will be inherited to the resources they contain.
-   * Duplicate labels will be merged by the ORD aggregator according to the following rules:
-   * * Values of the same label key will be merged.
-   * * Duplicate values of the same label key will be removed.
+   * Labels apply only to the ORD object on which they are published.
+   * An ORD aggregator MUST NOT inherit labels attached to a `Package` to the resources it contains.
+   * To apply a label to a resource, the provider must publish it directly on that resource.
    *
    * **RECOMMENDATION**: Use a [Concept ID](../concepts/identifiers.md#concept-id) as the label key to indicate ownership and avoid naming conflicts.
    * The namespace in the Concept ID clearly identifies who owns and defines the label's semantics.

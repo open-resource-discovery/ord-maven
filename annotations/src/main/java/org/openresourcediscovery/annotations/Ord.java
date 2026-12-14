@@ -8,7 +8,7 @@ import java.lang.annotation.Target;
 
 public interface Ord {
 
-  String VERSION = "1.17.1";
+  String VERSION = "1.17.3";
 
   @Target(ElementType.TYPE)
   @Retention(RetentionPolicy.RUNTIME)
@@ -115,7 +115,7 @@ public interface Ord {
     /** Vendor / organization to which ownership of the resources in the `Package` is currently attributed. This value is authoritative for current ownership attribution and is independent of the namespaces of the resource ORD IDs. It MUST NOT be derived from those namespaces.  MUST be a valid reference to a [Vendor](#vendor) ORD ID.  MUST be set to `customer:vendor:Customer:` if ownership of the Package contents is attributed to the customer / user.  MUST be set to a registered partner vendor if ownership of the Package contents is attributed to a partner / third party. */
     String vendor() default "";
 
-    /** List of products this package and its resources are a part of.  MUST be a valid reference to a [Product](#product) ORD ID.  `partOfProducts` assigned to a `Package` are inherited by all ORD resources it contains. Resources that belong to a different product than their package can override this directly.  Every ORD resource SHOULD be assigned to at least one product, either directly or inherited from its package. Setting `partOfProducts` on the package is the preferred approach, as it propagates automatically to all contained resources. */
+    /** List of products this package and its resources are a part of.  MUST be a valid reference to a [Product](#product) ORD ID.  `partOfProducts` assigned to a `Package` are inherited by all ORD resources it contains. Resource-level `partOfProducts` assignments MUST be merged with the inherited Package assignments without duplicates.  Every ORD resource SHOULD be assigned to at least one product, either directly or inherited from its package. Setting `partOfProducts` on the package is the preferred approach, as it propagates automatically to all contained resources. */
     String[] partOfProducts() default {};
 
     /** List of countries that the Package resources are applicable to.  MUST be expressed as an array of country codes according to [IES ISO-3166 ALPHA-2](https://en.wikipedia.org/wiki/ISO_3166-1_alpha-2).  `countries` that are assigned to a `Package` are inherited to all of the ORD resources it contains. */
@@ -253,7 +253,7 @@ public interface Ord {
     /** References the default Consumption Bundle to use for this resource.  MUST be a valid reference to a [Consumption Bundle](#consumption-bundle) ORD ID.  Can be used by clients to make a deterministic and preferred choice when multiple options are available.  The value MUST be an existing option in the corresponding `partOfConsumptionBundles` array. */
     String defaultConsumptionBundle() default "";
 
-    /** List of products this package and its resources are a part of.  MUST be a valid reference to a [Product](#product) ORD ID.  `partOfProducts` assigned to a `Package` are inherited by all ORD resources it contains. Resources that belong to a different product than their package can override this directly.  Every ORD resource SHOULD be assigned to at least one product, either directly or inherited from its package. Setting `partOfProducts` on the package is the preferred approach, as it propagates automatically to all contained resources. */
+    /** List of products this package and its resources are a part of.  MUST be a valid reference to a [Product](#product) ORD ID.  `partOfProducts` assigned to a `Package` are inherited by all ORD resources it contains. Resource-level `partOfProducts` assignments MUST be merged with the inherited Package assignments without duplicates.  Every ORD resource SHOULD be assigned to at least one product, either directly or inherited from its package. Setting `partOfProducts` on the package is the preferred approach, as it propagates automatically to all contained resources. */
     String[] partOfProducts() default {};
 
     /** The complete [SemVer](https://semver.org/) version string.  It MUST follow the [Semantic Versioning 2.0.0](https://semver.org/) standard. It SHOULD be changed if the ORD information or referenced resource definitions changed. It SHOULD express minor and patch changes that don't lead to incompatible changes.  When the `version` major version changes, the [ORD ID](../concepts/identifiers.md#ord-id) `<majorVersion>` fragment SHOULD be updated to be identical. If a resource definition file also contains a version number (e.g. [OpenAPI `info.version`](https://spec.openapis.org/oas/v3.1.1.html#info-object)), it SHOULD match the resource `version` whenever possible. If the native version does not follow SemVer, it MUST be converted to valid SemVer for ORD, preserving its ordering and compatibility semantics as closely as possible.  If the resource has been extended by the user, the change MUST be indicated via `lastUpdate`. The `version` MUST not be bumped for changes in extensions.  The general [Version and Lifecycle](../concepts/versioning-and-lifecycle.md) flow MUST be followed.  Note: A change is only relevant for a version increment, if it affects the ORD resource or ORD taxonomy directly. For example: If a resource within a `Package` changes, but the Package itself did not, the Package version does not need to be incremented. */
@@ -423,7 +423,7 @@ public interface Ord {
     /** References the default Consumption Bundle to use for this resource.  MUST be a valid reference to a [Consumption Bundle](#consumption-bundle) ORD ID.  Can be used by clients to make a deterministic and preferred choice when multiple options are available.  The value MUST be an existing option in the corresponding `partOfConsumptionBundles` array. */
     String defaultConsumptionBundle() default "";
 
-    /** List of products this package and its resources are a part of.  MUST be a valid reference to a [Product](#product) ORD ID.  `partOfProducts` assigned to a `Package` are inherited by all ORD resources it contains. Resources that belong to a different product than their package can override this directly.  Every ORD resource SHOULD be assigned to at least one product, either directly or inherited from its package. Setting `partOfProducts` on the package is the preferred approach, as it propagates automatically to all contained resources. */
+    /** List of products this package and its resources are a part of.  MUST be a valid reference to a [Product](#product) ORD ID.  `partOfProducts` assigned to a `Package` are inherited by all ORD resources it contains. Resource-level `partOfProducts` assignments MUST be merged with the inherited Package assignments without duplicates.  Every ORD resource SHOULD be assigned to at least one product, either directly or inherited from its package. Setting `partOfProducts` on the package is the preferred approach, as it propagates automatically to all contained resources. */
     String[] partOfProducts() default {};
 
     /** The complete [SemVer](https://semver.org/) version string.  It MUST follow the [Semantic Versioning 2.0.0](https://semver.org/) standard. It SHOULD be changed if the ORD information or referenced resource definitions changed. It SHOULD express minor and patch changes that don't lead to incompatible changes.  When the `version` major version changes, the [ORD ID](../concepts/identifiers.md#ord-id) `<majorVersion>` fragment SHOULD be updated to be identical. If a resource definition file also contains a version number (e.g. [OpenAPI `info.version`](https://spec.openapis.org/oas/v3.1.1.html#info-object)), it SHOULD match the resource `version` whenever possible. If the native version does not follow SemVer, it MUST be converted to valid SemVer for ORD, preserving its ordering and compatibility semantics as closely as possible.  If the resource has been extended by the user, the change MUST be indicated via `lastUpdate`. The `version` MUST not be bumped for changes in extensions.  The general [Version and Lifecycle](../concepts/versioning-and-lifecycle.md) flow MUST be followed.  Note: A change is only relevant for a version increment, if it affects the ORD resource or ORD taxonomy directly. For example: If a resource within a `Package` changes, but the Package itself did not, the Package version does not need to be incremented. */
@@ -565,7 +565,7 @@ public interface Ord {
     /** Defines which groups the resource is assigned to.  The property is optional, but if given the value MUST be an array of valid Group IDs.  Groups are a lightweight custom taxonomy concept. They express a "part of" relationship to the chosen group concept. If an "identity / equals" relationship needs to be expressed, use the `correlationIds` instead.  All resources that share the same group ID assignment are effectively grouped together.  **Visibility:** Groups and Group Types may carry a `visibility`. Aggregators and consumers MUST NOT expose group assignments to audiences whose access level exceeds the referenced Group's (or Group Type's) visibility. See [Visibility of Groups and Group Types](../concepts/grouping-and-bundling#visibility-of-groups-and-group-types). */
     String[] partOfGroups() default {};
 
-    /** List of products this package and its resources are a part of.  MUST be a valid reference to a [Product](#product) ORD ID.  `partOfProducts` assigned to a `Package` are inherited by all ORD resources it contains. Resources that belong to a different product than their package can override this directly.  Every ORD resource SHOULD be assigned to at least one product, either directly or inherited from its package. Setting `partOfProducts` on the package is the preferred approach, as it propagates automatically to all contained resources. */
+    /** List of products this package and its resources are a part of.  MUST be a valid reference to a [Product](#product) ORD ID.  `partOfProducts` assigned to a `Package` are inherited by all ORD resources it contains. Resource-level `partOfProducts` assignments MUST be merged with the inherited Package assignments without duplicates.  Every ORD resource SHOULD be assigned to at least one product, either directly or inherited from its package. Setting `partOfProducts` on the package is the preferred approach, as it propagates automatically to all contained resources. */
     String[] partOfProducts() default {};
 
     /** The complete [SemVer](https://semver.org/) version string.  It MUST follow the [Semantic Versioning 2.0.0](https://semver.org/) standard. It SHOULD be changed if the ORD information or referenced resource definitions changed. It SHOULD express minor and patch changes that don't lead to incompatible changes.  When the `version` major version changes, the [ORD ID](../concepts/identifiers.md#ord-id) `<majorVersion>` fragment SHOULD be updated to be identical. If a resource definition file also contains a version number (e.g. [OpenAPI `info.version`](https://spec.openapis.org/oas/v3.1.1.html#info-object)), it SHOULD match the resource `version` whenever possible. If the native version does not follow SemVer, it MUST be converted to valid SemVer for ORD, preserving its ordering and compatibility semantics as closely as possible.  If the resource has been extended by the user, the change MUST be indicated via `lastUpdate`. The `version` MUST not be bumped for changes in extensions.  The general [Version and Lifecycle](../concepts/versioning-and-lifecycle.md) flow MUST be followed.  Note: A change is only relevant for a version increment, if it affects the ORD resource or ORD taxonomy directly. For example: If a resource within a `Package` changes, but the Package itself did not, the Package version does not need to be incremented. */
@@ -698,7 +698,7 @@ public interface Ord {
     /** Defines which groups the resource is assigned to.  The property is optional, but if given the value MUST be an array of valid Group IDs.  Groups are a lightweight custom taxonomy concept. They express a "part of" relationship to the chosen group concept. If an "identity / equals" relationship needs to be expressed, use the `correlationIds` instead.  All resources that share the same group ID assignment are effectively grouped together.  **Visibility:** Groups and Group Types may carry a `visibility`. Aggregators and consumers MUST NOT expose group assignments to audiences whose access level exceeds the referenced Group's (or Group Type's) visibility. See [Visibility of Groups and Group Types](../concepts/grouping-and-bundling#visibility-of-groups-and-group-types). */
     String[] partOfGroups() default {};
 
-    /** List of products this Data Product is a part of or is related to, its e.g. data source systems.  MUST be a valid reference to a [Product](#product) ORD ID.  `partOfProducts` assigned to a `Package` are inherited by all ORD resources it contains. Resources that belong to a different product than their package can override this directly.  Every ORD resource SHOULD be assigned to at least one product, either directly or inherited from its package. Setting `partOfProducts` on the package is the preferred approach, as it propagates automatically to all contained resources. */
+    /** List of products this Data Product is a part of or is related to, its e.g. data source systems.  MUST be a valid reference to a [Product](#product) ORD ID.  `partOfProducts` assigned to a `Package` are inherited by all ORD resources it contains. Resource-level `partOfProducts` assignments MUST be merged with the inherited Package assignments without duplicates.  Every ORD resource SHOULD be assigned to at least one product, either directly or inherited from its package. Setting `partOfProducts` on the package is the preferred approach, as it propagates automatically to all contained resources. */
     String[] partOfProducts() default {};
 
     /** The complete [SemVer](https://semver.org/) version string.  It MUST follow the [Semantic Versioning 2.0.0](https://semver.org/) standard. It SHOULD be changed if the ORD information or referenced resource definitions changed. It SHOULD express minor and patch changes that don't lead to incompatible changes.  When the `version` major version changes, the [ORD ID](../concepts/identifiers.md#ord-id) `<majorVersion>` fragment SHOULD be updated to be identical. If a resource definition file also contains a version number (e.g. [OpenAPI `info.version`](https://spec.openapis.org/oas/v3.1.1.html#info-object)), it SHOULD match the resource `version` whenever possible. If the native version does not follow SemVer, it MUST be converted to valid SemVer for ORD, preserving its ordering and compatibility semantics as closely as possible.  If the resource has been extended by the user, the change MUST be indicated via `lastUpdate`. The `version` MUST not be bumped for changes in extensions.  The general [Version and Lifecycle](../concepts/versioning-and-lifecycle.md) flow MUST be followed.  Note: A change is only relevant for a version increment, if it affects the ORD resource or ORD taxonomy directly. For example: If a resource within a `Package` changes, but the Package itself did not, the Package version does not need to be incremented. */
@@ -923,7 +923,7 @@ public interface Ord {
     /** The resource has been introduced in the given [system version](../index.md#system-version). This implies that the resource is only available if the system instance is of at least that system version.  It MUST follow the [Semantic Versioning 2.0.0](https://semver.org/) standard. */
     String minSystemVersion() default "";
 
-    /** List of products this package and its resources are a part of.  MUST be a valid reference to a [Product](#product) ORD ID.  `partOfProducts` assigned to a `Package` are inherited by all ORD resources it contains. Resources that belong to a different product than their package can override this directly.  Every ORD resource SHOULD be assigned to at least one product, either directly or inherited from its package. Setting `partOfProducts` on the package is the preferred approach, as it propagates automatically to all contained resources. */
+    /** List of products this package and its resources are a part of.  MUST be a valid reference to a [Product](#product) ORD ID.  `partOfProducts` assigned to a `Package` are inherited by all ORD resources it contains. Resource-level `partOfProducts` assignments MUST be merged with the inherited Package assignments without duplicates.  Every ORD resource SHOULD be assigned to at least one product, either directly or inherited from its package. Setting `partOfProducts` on the package is the preferred approach, as it propagates automatically to all contained resources. */
     String[] partOfProducts() default {};
 
     /** Contains typically the organization that is responsible in the sense of RACI matrix for this ORD resource. This includes support and feature requests. It is maintained as correlation id to for example support components. */
@@ -980,7 +980,7 @@ public interface Ord {
   @interface Overlay {
     DocumentReference partOfDocument() default @DocumentReference(name = "ord-document");
 
-    String[] requiredFields() default {"ordId", "version", "releaseStatus", "visibility"};
+    String[] requiredFields() default {"ordId", "version", "releaseStatus", "visibility", "targets"};
 
     /** The ORD ID is a stable, globally unique ID for ORD resources or taxonomy.  It MUST be a valid [ORD ID](../concepts/identifiers.md#ord-id) of the appropriate ORD type. */
     String ordId() default "";
@@ -1000,13 +1000,19 @@ public interface Ord {
     /** Defines metadata access control - which categories of consumers are allowed to discover and access the resource and its metadata.  This controls who can see that the resource exists and retrieve its metadata level information. It does NOT control runtime access to the resource itself - that is managed separately through authentication and authorization mechanisms.  Use this to prevent exposing internal implementation details to inappropriate consumer audiences. */
     String visibility() default "";
 
+    /** Optional purpose of the resource definition produced by applying this overlay. This describes the output; `targets[].resourceDefinition.purpose` selects the input. If omitted, the output definition has no purpose. */
+    String purpose() default "";
+
     /** Defines the maturity level and stability commitment for the resource's API contract (interface, behavior, data models).  This indicates whether the resource may undergo backward-incompatible changes. It helps consumers understand the risk of depending on the resource and whether it's suitable for production use.  Note: This is independent of `visibility` and does not imply availability guarantees or SLAs - it concerns only the API contract stability.  See [Lifecycle](../concepts/versioning-and-lifecycle.md#lifecycle) and [Compatibility](../concepts/versioning-and-lifecycle.md#compatibility) for more details. */
     String releaseStatus() default "";
 
-    /** Optional list of API Resources whose definition files this overlay patches.  SHOULD be provided when the target resource is described in an ORD document accessible to the same aggregator, as it enables efficient indexing without requiring the aggregator to parse each overlay file. Use `relationType: ord:patches` to express the patching relationship.  May be omitted when the target resource is not described in an accessible ORD document, or when the overlay is cross-cutting and patches resources from multiple providers. */
+    /** Required explicit selection of the input resource definition patched by the referenced overlay files. MUST contain exactly one target so consumers can resolve the input from the ORD Document. If an overlay file also provides target metadata, it MUST identify the same input. */
+    OverlayResourceTarget[] targets() default {};
+
+    /** Optional legacy list of API Resources whose definition files this overlay patches. Consumers use the required `targets` entry for input-definition selection. Existing related-resource lists remain valid but do not replace that selection. Use `relationType: ord:patches` to express the patching relationship. */
     RelatedApiResource[] relatedApiResources() default {};
 
-    /** Optional list of Event Resources whose definition files this overlay patches.  SHOULD be provided when the target resource is described in an ORD document accessible to the same aggregator, as it enables efficient indexing without requiring the aggregator to parse each overlay file. Use `relationType: ord:patches` to express the patching relationship.  May be omitted when the target resource is not described in an accessible ORD document, or when the overlay is cross-cutting and patches resources from multiple providers. */
+    /** Optional legacy list of Event Resources whose definition files this overlay patches. Consumers use the required `targets` entry for input-definition selection. Existing related-resource lists remain valid but do not replace that selection. Use `relationType: ord:patches` to express the patching relationship. */
     RelatedEventResource[] relatedEventResources() default {};
 
     /** List of overlay definition files referenced by this ORD Overlay Resource. Each entry points to an overlay document that contains the actual patches. */
@@ -1039,8 +1045,37 @@ public interface Ord {
 
     /** The visibility states who is allowed to "see" and access the resource definition, in case it differs from the resource visibility.  If not given, the resource definition has the same visibility as the resource it describes. The visibility of a resource definition MUST be lower (more restrictive) than the visibility of the resource it describes. E.g. a public resource can have metadata definitions that are internal only. An internal resource can't declare to have a public metadata definition.  This makes it also possible to provide both a public and an internal metadata description of the resource, in case that some metadata must only be made accessible to internal consumers. */
     String visibility() default "";
+  }
 
-    /** Marks a resource definition as a *complementary* variant of the resource's default definition, for example an overlay, an AI-enriched variant, or an agent-security-permissions view. All entries in the definitions list, with or without `purpose`, MUST describe the same underlying resource; see the list property for the full modelling rules.  Together with `type` (or `customType`) and `visibility`, `purpose` forms the uniqueness key for entries in the definitions list.  MUST be a valid [Concept ID](../concepts/identifiers.md#concept-id). The `ord:` namespace is reserved for values standardized by the ORD specification itself; custom values MUST use a vendor- or product-specific namespace prefix (e.g. `foo.bar:my-purpose`). */
+  @Target(ElementType.TYPE)
+  @Retention(RetentionPolicy.RUNTIME)
+  @interface OverlayResourceTarget {
+
+    String[] requiredFields() default {"ordId", "resourceDefinition"};
+
+    /** ORD ID of the resource whose definition is patched. */
+    String ordId() default "";
+
+    /**  */
+    OverlayTargetResourceDefinition resourceDefinition() default @OverlayTargetResourceDefinition;
+  }
+
+  @Target(ElementType.TYPE)
+  @Retention(RetentionPolicy.RUNTIME)
+  @interface OverlayTargetResourceDefinition {
+
+    String[] requiredFields() default {"type", "mediaType", "visibility"};
+
+    /** Type of the input resource definition, using its resource-definition type vocabulary. */
+    String type() default "";
+
+    /** The [Media Type](https://www.iana.org/assignments/media-types/media-types.xhtml) of the definition serialization format. A consuming application can use this information to know which file format parser it needs to use. For example, for OpenAPI 3, it's valid to express the same definition in both YAML and JSON.  If no Media Type is registered for the referenced file, `text/plain` MAY be used for arbitrary plain-text and `application/octet-stream` for arbitrary binary data.  */
+    String mediaType() default "";
+
+    /** Required effective visibility of the input definition, including inheritance from its resource. MUST be provided explicitly; there is no default visibility for target selection. */
+    String visibility() default "";
+
+    /** Optional purpose of the input definition; omit to select a definition without a purpose. */
     String purpose() default "";
   }
 
@@ -1124,7 +1159,7 @@ public interface Ord {
     /** Defines which groups the resource is assigned to.  The property is optional, but if given the value MUST be an array of valid Group IDs.  Groups are a lightweight custom taxonomy concept. They express a "part of" relationship to the chosen group concept. If an "identity / equals" relationship needs to be expressed, use the `correlationIds` instead.  All resources that share the same group ID assignment are effectively grouped together.  **Visibility:** Groups and Group Types may carry a `visibility`. Aggregators and consumers MUST NOT expose group assignments to audiences whose access level exceeds the referenced Group's (or Group Type's) visibility. See [Visibility of Groups and Group Types](../concepts/grouping-and-bundling#visibility-of-groups-and-group-types). */
     String[] partOfGroups() default {};
 
-    /** List of products this package and its resources are a part of.  MUST be a valid reference to a [Product](#product) ORD ID.  `partOfProducts` assigned to a `Package` are inherited by all ORD resources it contains. Resources that belong to a different product than their package can override this directly.  Every ORD resource SHOULD be assigned to at least one product, either directly or inherited from its package. Setting `partOfProducts` on the package is the preferred approach, as it propagates automatically to all contained resources. */
+    /** List of products this package and its resources are a part of.  MUST be a valid reference to a [Product](#product) ORD ID.  `partOfProducts` assigned to a `Package` are inherited by all ORD resources it contains. Resource-level `partOfProducts` assignments MUST be merged with the inherited Package assignments without duplicates.  Every ORD resource SHOULD be assigned to at least one product, either directly or inherited from its package. Setting `partOfProducts` on the package is the preferred approach, as it propagates automatically to all contained resources. */
     String[] partOfProducts() default {};
 
     /** The complete [SemVer](https://semver.org/) version string.  It MUST follow the [Semantic Versioning 2.0.0](https://semver.org/) standard. It SHOULD be changed if the ORD information or referenced resource definitions changed. It SHOULD express minor and patch changes that don't lead to incompatible changes.  When the `version` major version changes, the [ORD ID](../concepts/identifiers.md#ord-id) `<majorVersion>` fragment SHOULD be updated to be identical. If a resource definition file also contains a version number (e.g. [OpenAPI `info.version`](https://spec.openapis.org/oas/v3.1.1.html#info-object)), it SHOULD match the resource `version` whenever possible. If the native version does not follow SemVer, it MUST be converted to valid SemVer for ORD, preserving its ordering and compatibility semantics as closely as possible.  If the resource has been extended by the user, the change MUST be indicated via `lastUpdate`. The `version` MUST not be bumped for changes in extensions.  The general [Version and Lifecycle](../concepts/versioning-and-lifecycle.md) flow MUST be followed.  Note: A change is only relevant for a version increment, if it affects the ORD resource or ORD taxonomy directly. For example: If a resource within a `Package` changes, but the Package itself did not, the Package version does not need to be incremented. */

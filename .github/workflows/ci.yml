@@ -3,33 +3,37 @@ name: CI – Generate Models & Annotations, Build ORD-Java
 on:
   push:
     branches:
-      - 'main'
+      - "main"
 
+permissions:
+  contents: read
 jobs:
   build:
     name: Generate & Build ORD-Java
     runs-on: ubuntu-latest
     steps:
-
       - name: Checkout ord-maven repo
-        uses: actions/checkout@v7.0.1
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           fetch-depth: 0
-          persist-credentials: true
+          persist-credentials: false
 
       - name: Set up Node.js 24
-        uses: actions/setup-node@v7.1.0
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
-          cache: npm
-          node-version: 24.22.2
-          cache-dependency-path: tools/annotation-gen/package-lock.json
+          package-manager-cache: false
+          node-version: "26.15.0"
+
+      - name: Install pinned npm for dependency policy
+        run: npm install --global --ignore-scripts npm@12.2.3 --registry=https://registry.npmjs.org/
 
       - name: Setup Maven Action
-        uses: s4u/setup-maven-action@v1.22.0
+        uses: s4u/setup-maven-action@5d4481650d2563723ad6c5e8f009ac8fd746e3e8 # v1.22.0
         with:
           java-version: 25
           maven-version: 3.9.14
 
+          checkout-enabled: false
       - name: Build project
         run: mvn clean install -B -Dgpg.skip=true
 
@@ -39,4 +43,3 @@ jobs:
             echo "Generated sources are not up to date, please commit any changes."
             exit 1
           fi
-        

@@ -10,13 +10,31 @@
   },
   "devDependencies": {
     "@eslint/js": "10.0.1",
-    "@open-resource-discovery/specification": "1.17.1",
+    "@open-resource-discovery/specification": "1.17.3",
     "@sap/eslint-config": "0.5.2",
-    "eslint": "10.14.0",
-    "eslint-config-prettier": "10.1.8",
-    "prettier": "3.9.10",
+    "eslint": "10.16.0",
+    "eslint-config-prettier": "10.2.0",
+    "prettier": "3.10.2",
     "ts-node": "10.9.2",
     "typescript": "6.0.3",
-    "typescript-eslint": "8.72.1"
+    "typescript-eslint": "8.75.0"
+  },
+  "engines": {
+    "node": "26.15.0"
+  },
+  "packageManager": "npm@12.2.3",
+  "devEngines": {
+    "packageManager": {
+      "name": "npm",
+      "version": "12.2.3",
+      "onFail": "error"
+    }
+  },
+  "allowScripts": {},
+  "overrides": {
+    "minimatch@>=7.0.0 <11.0.10": "11.0.10",
+    "@sap/eslint-config": {
+      "minimatch": "11.0.10"
+    }
   }
 }

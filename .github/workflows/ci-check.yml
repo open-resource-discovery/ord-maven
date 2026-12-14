@@ -5,6 +5,8 @@ on:
     branches:
       - main
 
+permissions:
+  contents: read
 jobs:
   ci-check:
     name: ci-check
@@ -12,15 +14,25 @@ jobs:
 
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v7.0.1
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Set up Node.js for dependency policy
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: "26.15.0"
+          package-manager-cache: false
+      - name: Install pinned npm for dependency policy
+        run: npm install --global --ignore-scripts npm@12.2.3 --registry=https://registry.npmjs.org/
 
       - name: Setup Maven Action
-        uses: s4u/setup-maven-action@v1.22.0
+        uses: s4u/setup-maven-action@5d4481650d2563723ad6c5e8f009ac8fd746e3e8 # v1.22.0
         with:
           java-version: 25
           maven-version: 3.9.14
-          java-distribution: 'temurin'
+          java-distribution: "temurin"
 
+          checkout-enabled: false
       - name: Build project
         run: mvn clean install -B -Dgpg.skip=true
 
@@ -30,4 +42,3 @@ jobs:
             echo "Generated sources are not up to date, please commit any changes."
             exit 1
           fi
-        
