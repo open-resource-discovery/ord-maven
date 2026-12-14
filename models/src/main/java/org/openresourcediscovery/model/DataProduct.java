@@ -184,7 +184,7 @@ public class DataProduct {
    * MUST be a valid reference to a [Product](#product) ORD ID.
    *
    * `partOfProducts` assigned to a `Package` are inherited by all ORD resources it contains.
-   * Resources that belong to a different product than their package can override this directly.
+   * Resource-level `partOfProducts` assignments MUST be merged with the inherited Package assignments without duplicates.
    *
    * Every ORD resource SHOULD be assigned to at least one product, either directly or inherited from its package.
    * Setting `partOfProducts` on the package is the preferred approach, as it propagates automatically to all contained resources.
@@ -192,7 +192,7 @@ public class DataProduct {
    */
   @JsonProperty("partOfProducts")
   @JsonPropertyDescription(
-      "List of products this Data Product is a part of or is related to, its e.g. data source systems.\n\nMUST be a valid reference to a [Product](#product) ORD ID.\n\n`partOfProducts` assigned to a `Package` are inherited by all ORD resources it contains.\nResources that belong to a different product than their package can override this directly.\n\nEvery ORD resource SHOULD be assigned to at least one product, either directly or inherited from its package.\nSetting `partOfProducts` on the package is the preferred approach, as it propagates automatically to all contained resources.")
+      "List of products this Data Product is a part of or is related to, its e.g. data source systems.\n\nMUST be a valid reference to a [Product](#product) ORD ID.\n\n`partOfProducts` assigned to a `Package` are inherited by all ORD resources it contains.\nResource-level `partOfProducts` assignments MUST be merged with the inherited Package assignments without duplicates.\n\nEvery ORD resource SHOULD be assigned to at least one product, either directly or inherited from its package.\nSetting `partOfProducts` on the package is the preferred approach, as it propagates automatically to all contained resources.")
   private List<String> partOfProducts;
   /**
    * The complete [SemVer](https://semver.org/) version string.
@@ -895,7 +895,7 @@ public class DataProduct {
    * MUST be a valid reference to a [Product](#product) ORD ID.
    *
    * `partOfProducts` assigned to a `Package` are inherited by all ORD resources it contains.
-   * Resources that belong to a different product than their package can override this directly.
+   * Resource-level `partOfProducts` assignments MUST be merged with the inherited Package assignments without duplicates.
    *
    * Every ORD resource SHOULD be assigned to at least one product, either directly or inherited from its package.
    * Setting `partOfProducts` on the package is the preferred approach, as it propagates automatically to all contained resources.
@@ -912,7 +912,7 @@ public class DataProduct {
    * MUST be a valid reference to a [Product](#product) ORD ID.
    *
    * `partOfProducts` assigned to a `Package` are inherited by all ORD resources it contains.
-   * Resources that belong to a different product than their package can override this directly.
+   * Resource-level `partOfProducts` assignments MUST be merged with the inherited Package assignments without duplicates.
    *
    * Every ORD resource SHOULD be assigned to at least one product, either directly or inherited from its package.
    * Setting `partOfProducts` on the package is the preferred approach, as it propagates automatically to all contained resources.
