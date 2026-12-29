@@ -85,10 +85,13 @@ public class EventResource {
    * It MAY also be used as the `<resourceName>` fragment in the ORD ID, IF it can fulfill the charset and length limitations within the ORD ID.
    * But since this is not always possible, no assumptions MUST be made about the local ID being the same as the `<resourceName>` fragment in the ORD ID.
    *
+   * The local ID is defined by the described system.
+   * It MUST NOT contain line breaks or exceed 4096 characters.
+   *
    */
   @JsonProperty("localId")
   @JsonPropertyDescription(
-      "The locally unique ID under which this resource can be looked up / resolved in the described system itself.\nUnlike the ORD ID it's not globally unique, but it may be useful to document the original ID / technical name.\n\nIt MAY also be used as the `<resourceName>` fragment in the ORD ID, IF it can fulfill the charset and length limitations within the ORD ID.\nBut since this is not always possible, no assumptions MUST be made about the local ID being the same as the `<resourceName>` fragment in the ORD ID.")
+      "The locally unique ID under which this resource can be looked up / resolved in the described system itself.\nUnlike the ORD ID it's not globally unique, but it may be useful to document the original ID / technical name.\n\nIt MAY also be used as the `<resourceName>` fragment in the ORD ID, IF it can fulfill the charset and length limitations within the ORD ID.\nBut since this is not always possible, no assumptions MUST be made about the local ID being the same as the `<resourceName>` fragment in the ORD ID.\n\nThe local ID is defined by the described system.\nIt MUST NOT contain line breaks or exceed 4096 characters.")
   private String localId;
   /**
    * Correlation IDs can be used to create a reference to related data in other repositories (especially to the system of record).
@@ -416,18 +419,18 @@ public class EventResource {
    * List of available machine-readable definitions, which describe the resource in detail.
    * See also [Resource Definitions](../index.md#resource-definitions) for more context.
    *
-   * Every entry MUST describe the *same* underlying resource. Allowed variations are alternative
-   * representations (different formats) and complementary artifacts distinguished by `purpose`
-   * (e.g. overlays, AI-enriched variants, agent-security-permissions views).
+   * Every entry MUST describe the *same* underlying resource.
+   * Allowed variations are alternative representations and complementary artifacts.
+   * Each entry's role MUST be identified by its `type` and, if the type alone is not sufficient, by its `purpose` (e.g. overlays, AI-enriched variants, agent-security-permissions views).
    * This list MUST NOT be used to bundle multiple distinct resources under a single ORD resource.
    * Model those as separate ORD resources instead.
    *
-   * The entry without a `purpose` value is the primary/default definition for its `(type, visibility)`;
+   * The entry without a `purpose` value is the primary/default definition for its `(type, mediaType, visibility)`;
    * consumers that don't filter by `purpose` MUST fall back to it. There SHOULD be exactly one such
-   * default per `(type, visibility)` combination.
+   * default per `(type, mediaType, visibility)` combination.
    *
-   * The combination of `type` (or `customType` for `type: "custom"`), `purpose`, and `visibility` MUST
-   * be unique within the list.
+   * The combination of `type` (or `customType` for `type: "custom"`), `mediaType`, `purpose`, and
+   * `visibility` MUST be unique within the list.
    *
    * It is RECOMMENDED to provide the definitions as they enable machine-readable use cases.
    * If the definitions are added or changed, the `version` MUST be incremented.
@@ -436,7 +439,7 @@ public class EventResource {
    */
   @JsonProperty("resourceDefinitions")
   @JsonPropertyDescription(
-      "List of available machine-readable definitions, which describe the resource in detail.\nSee also [Resource Definitions](../index.md#resource-definitions) for more context.\n\nEvery entry MUST describe the *same* underlying resource. Allowed variations are alternative\nrepresentations (different formats) and complementary artifacts distinguished by `purpose`\n(e.g. overlays, AI-enriched variants, agent-security-permissions views).\nThis list MUST NOT be used to bundle multiple distinct resources under a single ORD resource.\nModel those as separate ORD resources instead.\n\nThe entry without a `purpose` value is the primary/default definition for its `(type, visibility)`;\nconsumers that don't filter by `purpose` MUST fall back to it. There SHOULD be exactly one such\ndefault per `(type, visibility)` combination.\n\nThe combination of `type` (or `customType` for `type: \"custom\"`), `purpose`, and `visibility` MUST\nbe unique within the list.\n\nIt is RECOMMENDED to provide the definitions as they enable machine-readable use cases.\nIf the definitions are added or changed, the `version` MUST be incremented.\nAn ORD aggregator MAY only (re)fetch the definitions again when the `version` was incremented.")
+      "List of available machine-readable definitions, which describe the resource in detail.\nSee also [Resource Definitions](../index.md#resource-definitions) for more context.\n\nEvery entry MUST describe the *same* underlying resource.\nAllowed variations are alternative representations and complementary artifacts.\nEach entry's role MUST be identified by its `type` and, if the type alone is not sufficient, by its `purpose` (e.g. overlays, AI-enriched variants, agent-security-permissions views).\nThis list MUST NOT be used to bundle multiple distinct resources under a single ORD resource.\nModel those as separate ORD resources instead.\n\nThe entry without a `purpose` value is the primary/default definition for its `(type, mediaType, visibility)`;\nconsumers that don't filter by `purpose` MUST fall back to it. There SHOULD be exactly one such\ndefault per `(type, mediaType, visibility)` combination.\n\nThe combination of `type` (or `customType` for `type: \"custom\"`), `mediaType`, `purpose`, and\n`visibility` MUST be unique within the list.\n\nIt is RECOMMENDED to provide the definitions as they enable machine-readable use cases.\nIf the definitions are added or changed, the `version` MUST be incremented.\nAn ORD aggregator MAY only (re)fetch the definitions again when the `version` was incremented.")
   private List<EventResourceDefinition> resourceDefinitions;
   /**
    * Declares this EventResource to be a valid implementation of a standardized or shared contract.
@@ -733,6 +736,9 @@ public class EventResource {
    * It MAY also be used as the `<resourceName>` fragment in the ORD ID, IF it can fulfill the charset and length limitations within the ORD ID.
    * But since this is not always possible, no assumptions MUST be made about the local ID being the same as the `<resourceName>` fragment in the ORD ID.
    *
+   * The local ID is defined by the described system.
+   * It MUST NOT contain line breaks or exceed 4096 characters.
+   *
    */
   @JsonProperty("localId")
   public String getLocalId() {
@@ -745,6 +751,9 @@ public class EventResource {
    *
    * It MAY also be used as the `<resourceName>` fragment in the ORD ID, IF it can fulfill the charset and length limitations within the ORD ID.
    * But since this is not always possible, no assumptions MUST be made about the local ID being the same as the `<resourceName>` fragment in the ORD ID.
+   *
+   * The local ID is defined by the described system.
+   * It MUST NOT contain line breaks or exceed 4096 characters.
    *
    */
   @JsonProperty("localId")
@@ -1568,18 +1577,18 @@ public class EventResource {
    * List of available machine-readable definitions, which describe the resource in detail.
    * See also [Resource Definitions](../index.md#resource-definitions) for more context.
    *
-   * Every entry MUST describe the *same* underlying resource. Allowed variations are alternative
-   * representations (different formats) and complementary artifacts distinguished by `purpose`
-   * (e.g. overlays, AI-enriched variants, agent-security-permissions views).
+   * Every entry MUST describe the *same* underlying resource.
+   * Allowed variations are alternative representations and complementary artifacts.
+   * Each entry's role MUST be identified by its `type` and, if the type alone is not sufficient, by its `purpose` (e.g. overlays, AI-enriched variants, agent-security-permissions views).
    * This list MUST NOT be used to bundle multiple distinct resources under a single ORD resource.
    * Model those as separate ORD resources instead.
    *
-   * The entry without a `purpose` value is the primary/default definition for its `(type, visibility)`;
+   * The entry without a `purpose` value is the primary/default definition for its `(type, mediaType, visibility)`;
    * consumers that don't filter by `purpose` MUST fall back to it. There SHOULD be exactly one such
-   * default per `(type, visibility)` combination.
+   * default per `(type, mediaType, visibility)` combination.
    *
-   * The combination of `type` (or `customType` for `type: "custom"`), `purpose`, and `visibility` MUST
-   * be unique within the list.
+   * The combination of `type` (or `customType` for `type: "custom"`), `mediaType`, `purpose`, and
+   * `visibility` MUST be unique within the list.
    *
    * It is RECOMMENDED to provide the definitions as they enable machine-readable use cases.
    * If the definitions are added or changed, the `version` MUST be incremented.
@@ -1595,18 +1604,18 @@ public class EventResource {
    * List of available machine-readable definitions, which describe the resource in detail.
    * See also [Resource Definitions](../index.md#resource-definitions) for more context.
    *
-   * Every entry MUST describe the *same* underlying resource. Allowed variations are alternative
-   * representations (different formats) and complementary artifacts distinguished by `purpose`
-   * (e.g. overlays, AI-enriched variants, agent-security-permissions views).
+   * Every entry MUST describe the *same* underlying resource.
+   * Allowed variations are alternative representations and complementary artifacts.
+   * Each entry's role MUST be identified by its `type` and, if the type alone is not sufficient, by its `purpose` (e.g. overlays, AI-enriched variants, agent-security-permissions views).
    * This list MUST NOT be used to bundle multiple distinct resources under a single ORD resource.
    * Model those as separate ORD resources instead.
    *
-   * The entry without a `purpose` value is the primary/default definition for its `(type, visibility)`;
+   * The entry without a `purpose` value is the primary/default definition for its `(type, mediaType, visibility)`;
    * consumers that don't filter by `purpose` MUST fall back to it. There SHOULD be exactly one such
-   * default per `(type, visibility)` combination.
+   * default per `(type, mediaType, visibility)` combination.
    *
-   * The combination of `type` (or `customType` for `type: "custom"`), `purpose`, and `visibility` MUST
-   * be unique within the list.
+   * The combination of `type` (or `customType` for `type: "custom"`), `mediaType`, `purpose`, and
+   * `visibility` MUST be unique within the list.
    *
    * It is RECOMMENDED to provide the definitions as they enable machine-readable use cases.
    * If the definitions are added or changed, the `version` MUST be incremented.

@@ -39,7 +39,14 @@ public class CapabilityDefinition {
   /**
    * The [Media Type](https://www.iana.org/assignments/media-types/media-types.xhtml) of the definition serialization format.
    * A consuming application can use this information to know which file format parser it needs to use.
-   * For example, for OpenAPI 3, it's valid to express the same definition in both YAML and JSON.
+   * The same definition can be published in several serializations, with one definition entry per `mediaType`.
+   *
+   * The `mediaType` MUST match the definition `type`:
+   * `rdf-v1.1`, `rdfs-v1.1`, `owl-v2`, and `shacl-v1.0` MUST use an RDF 1.1 serialization, which SHOULD be `text/turtle`, `application/ld+json`, or `application/rdf+xml`.
+   * `linkml` and `ossie-ontology` MUST use `application/yaml` or `application/json`.
+   * `sap-csn-interop-effective-v1` and `sap.mdo:mdi-capability-definition:v1` MUST use `application/json`.
+   * `arazzo-v1` MUST use `application/json` or `application/yaml`.
+   * `agent-skill-zip` and `agent-plugin-zip` MUST use `application/zip`.
    *
    * If no Media Type is registered for the referenced file,
    * `text/plain` MAY be used for arbitrary plain-text and `application/octet-stream` for arbitrary binary data.
@@ -49,7 +56,7 @@ public class CapabilityDefinition {
    */
   @JsonProperty("mediaType")
   @JsonPropertyDescription(
-      "The [Media Type](https://www.iana.org/assignments/media-types/media-types.xhtml) of the definition serialization format.\nA consuming application can use this information to know which file format parser it needs to use.\nFor example, for OpenAPI 3, it's valid to express the same definition in both YAML and JSON.\n\nIf no Media Type is registered for the referenced file,\n`text/plain` MAY be used for arbitrary plain-text and `application/octet-stream` for arbitrary binary data.\n")
+      "The [Media Type](https://www.iana.org/assignments/media-types/media-types.xhtml) of the definition serialization format.\nA consuming application can use this information to know which file format parser it needs to use.\nThe same definition can be published in several serializations, with one definition entry per `mediaType`.\n\nThe `mediaType` MUST match the definition `type`:\n`rdf-v1.1`, `rdfs-v1.1`, `owl-v2`, and `shacl-v1.0` MUST use an RDF 1.1 serialization, which SHOULD be `text/turtle`, `application/ld+json`, or `application/rdf+xml`.\n`linkml` and `ossie-ontology` MUST use `application/yaml` or `application/json`.\n`sap-csn-interop-effective-v1` and `sap.mdo:mdi-capability-definition:v1` MUST use `application/json`.\n`arazzo-v1` MUST use `application/json` or `application/yaml`.\n`agent-skill-zip` and `agent-plugin-zip` MUST use `application/zip`.\n\nIf no Media Type is registered for the referenced file,\n`text/plain` MAY be used for arbitrary plain-text and `application/octet-stream` for arbitrary binary data.\n")
   private String mediaType;
   /**
    * [URL reference](https://tools.ietf.org/html/rfc3986#section-4.1) (URL or relative reference) to the resource definition file.
@@ -99,8 +106,8 @@ public class CapabilityDefinition {
    * All entries in the definitions list, with or without `purpose`, MUST describe the same
    * underlying resource; see the list property for the full modelling rules.
    *
-   * Together with `type` (or `customType`) and `visibility`, `purpose` forms the uniqueness
-   * key for entries in the definitions list.
+   * Together with `type` (or `customType`), `mediaType`, and `visibility`, `purpose` forms the
+   * uniqueness key for entries in the definitions list.
    *
    * MUST be a valid [Concept ID](../concepts/identifiers.md#concept-id). The `ord:` namespace is reserved for
    * values standardized by the ORD specification itself; custom values MUST use a vendor- or
@@ -109,7 +116,7 @@ public class CapabilityDefinition {
    */
   @JsonProperty("purpose")
   @JsonPropertyDescription(
-      "Marks a resource definition as a *complementary* variant of the resource's default definition,\nfor example an overlay, an AI-enriched variant, or an agent-security-permissions view.\nAll entries in the definitions list, with or without `purpose`, MUST describe the same\nunderlying resource; see the list property for the full modelling rules.\n\nTogether with `type` (or `customType`) and `visibility`, `purpose` forms the uniqueness\nkey for entries in the definitions list.\n\nMUST be a valid [Concept ID](../concepts/identifiers.md#concept-id). The `ord:` namespace is reserved for\nvalues standardized by the ORD specification itself; custom values MUST use a vendor- or\nproduct-specific namespace prefix (e.g. `foo.bar:my-purpose`).")
+      "Marks a resource definition as a *complementary* variant of the resource's default definition,\nfor example an overlay, an AI-enriched variant, or an agent-security-permissions view.\nAll entries in the definitions list, with or without `purpose`, MUST describe the same\nunderlying resource; see the list property for the full modelling rules.\n\nTogether with `type` (or `customType`), `mediaType`, and `visibility`, `purpose` forms the\nuniqueness key for entries in the definitions list.\n\nMUST be a valid [Concept ID](../concepts/identifiers.md#concept-id). The `ord:` namespace is reserved for\nvalues standardized by the ORD specification itself; custom values MUST use a vendor- or\nproduct-specific namespace prefix (e.g. `foo.bar:my-purpose`).")
   private String purpose;
 
   /**
@@ -171,7 +178,14 @@ public class CapabilityDefinition {
   /**
    * The [Media Type](https://www.iana.org/assignments/media-types/media-types.xhtml) of the definition serialization format.
    * A consuming application can use this information to know which file format parser it needs to use.
-   * For example, for OpenAPI 3, it's valid to express the same definition in both YAML and JSON.
+   * The same definition can be published in several serializations, with one definition entry per `mediaType`.
+   *
+   * The `mediaType` MUST match the definition `type`:
+   * `rdf-v1.1`, `rdfs-v1.1`, `owl-v2`, and `shacl-v1.0` MUST use an RDF 1.1 serialization, which SHOULD be `text/turtle`, `application/ld+json`, or `application/rdf+xml`.
+   * `linkml` and `ossie-ontology` MUST use `application/yaml` or `application/json`.
+   * `sap-csn-interop-effective-v1` and `sap.mdo:mdi-capability-definition:v1` MUST use `application/json`.
+   * `arazzo-v1` MUST use `application/json` or `application/yaml`.
+   * `agent-skill-zip` and `agent-plugin-zip` MUST use `application/zip`.
    *
    * If no Media Type is registered for the referenced file,
    * `text/plain` MAY be used for arbitrary plain-text and `application/octet-stream` for arbitrary binary data.
@@ -187,7 +201,14 @@ public class CapabilityDefinition {
   /**
    * The [Media Type](https://www.iana.org/assignments/media-types/media-types.xhtml) of the definition serialization format.
    * A consuming application can use this information to know which file format parser it needs to use.
-   * For example, for OpenAPI 3, it's valid to express the same definition in both YAML and JSON.
+   * The same definition can be published in several serializations, with one definition entry per `mediaType`.
+   *
+   * The `mediaType` MUST match the definition `type`:
+   * `rdf-v1.1`, `rdfs-v1.1`, `owl-v2`, and `shacl-v1.0` MUST use an RDF 1.1 serialization, which SHOULD be `text/turtle`, `application/ld+json`, or `application/rdf+xml`.
+   * `linkml` and `ossie-ontology` MUST use `application/yaml` or `application/json`.
+   * `sap-csn-interop-effective-v1` and `sap.mdo:mdi-capability-definition:v1` MUST use `application/json`.
+   * `arazzo-v1` MUST use `application/json` or `application/yaml`.
+   * `agent-skill-zip` and `agent-plugin-zip` MUST use `application/zip`.
    *
    * If no Media Type is registered for the referenced file,
    * `text/plain` MAY be used for arbitrary plain-text and `application/octet-stream` for arbitrary binary data.
@@ -316,8 +337,8 @@ public class CapabilityDefinition {
    * All entries in the definitions list, with or without `purpose`, MUST describe the same
    * underlying resource; see the list property for the full modelling rules.
    *
-   * Together with `type` (or `customType`) and `visibility`, `purpose` forms the uniqueness
-   * key for entries in the definitions list.
+   * Together with `type` (or `customType`), `mediaType`, and `visibility`, `purpose` forms the
+   * uniqueness key for entries in the definitions list.
    *
    * MUST be a valid [Concept ID](../concepts/identifiers.md#concept-id). The `ord:` namespace is reserved for
    * values standardized by the ORD specification itself; custom values MUST use a vendor- or
@@ -335,8 +356,8 @@ public class CapabilityDefinition {
    * All entries in the definitions list, with or without `purpose`, MUST describe the same
    * underlying resource; see the list property for the full modelling rules.
    *
-   * Together with `type` (or `customType`) and `visibility`, `purpose` forms the uniqueness
-   * key for entries in the definitions list.
+   * Together with `type` (or `customType`), `mediaType`, and `visibility`, `purpose` forms the
+   * uniqueness key for entries in the definitions list.
    *
    * MUST be a valid [Concept ID](../concepts/identifiers.md#concept-id). The `ord:` namespace is reserved for
    * values standardized by the ORD specification itself; custom values MUST use a vendor- or

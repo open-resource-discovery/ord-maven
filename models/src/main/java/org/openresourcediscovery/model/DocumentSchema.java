@@ -1425,7 +1425,8 @@ public class DocumentSchema {
     _1_14("1.14"),
     _1_15("1.15"),
     _1_16("1.16"),
-    _1_17("1.17");
+    _1_17("1.17"),
+    _1_18("1.18");
     private final String value;
     private static final Map<String, DocumentSchema.OpenResourceDiscovery> CONSTANTS =
         new HashMap<String, DocumentSchema.OpenResourceDiscovery>();
