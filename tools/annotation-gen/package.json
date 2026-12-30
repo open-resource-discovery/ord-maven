@@ -34,7 +34,7 @@
   "overrides": {
     "minimatch@>=7.0.0 <11.0.13": "11.0.13",
     "@sap/eslint-config": {
-      "minimatch": "11.0.13"
+      "minimatch": "11.0.25"
     }
   }
 }
