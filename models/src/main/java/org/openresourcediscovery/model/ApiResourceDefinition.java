@@ -102,8 +102,8 @@ public class ApiResourceDefinition {
    * All entries in the definitions list, with or without `purpose`, MUST describe the same
    * underlying resource; see the list property for the full modelling rules.
    *
-   * Together with `type` (or `customType`) and `visibility`, `purpose` forms the uniqueness
-   * key for entries in the definitions list.
+   * Together with `type` (or `customType`), `mediaType`, and `visibility`, `purpose` forms the
+   * uniqueness key for entries in the definitions list.
    *
    * MUST be a valid [Concept ID](../concepts/identifiers.md#concept-id). The `ord:` namespace is reserved for
    * values standardized by the ORD specification itself; custom values MUST use a vendor- or
@@ -112,7 +112,7 @@ public class ApiResourceDefinition {
    */
   @JsonProperty("purpose")
   @JsonPropertyDescription(
-      "Marks a resource definition as a *complementary* variant of the resource's default definition,\nfor example an overlay, an AI-enriched variant, or an agent-security-permissions view.\nAll entries in the definitions list, with or without `purpose`, MUST describe the same\nunderlying resource; see the list property for the full modelling rules.\n\nTogether with `type` (or `customType`) and `visibility`, `purpose` forms the uniqueness\nkey for entries in the definitions list.\n\nMUST be a valid [Concept ID](../concepts/identifiers.md#concept-id). The `ord:` namespace is reserved for\nvalues standardized by the ORD specification itself; custom values MUST use a vendor- or\nproduct-specific namespace prefix (e.g. `foo.bar:my-purpose`).")
+      "Marks a resource definition as a *complementary* variant of the resource's default definition,\nfor example an overlay, an AI-enriched variant, or an agent-security-permissions view.\nAll entries in the definitions list, with or without `purpose`, MUST describe the same\nunderlying resource; see the list property for the full modelling rules.\n\nTogether with `type` (or `customType`), `mediaType`, and `visibility`, `purpose` forms the\nuniqueness key for entries in the definitions list.\n\nMUST be a valid [Concept ID](../concepts/identifiers.md#concept-id). The `ord:` namespace is reserved for\nvalues standardized by the ORD specification itself; custom values MUST use a vendor- or\nproduct-specific namespace prefix (e.g. `foo.bar:my-purpose`).")
   private String purpose;
 
   /**
@@ -321,8 +321,8 @@ public class ApiResourceDefinition {
    * All entries in the definitions list, with or without `purpose`, MUST describe the same
    * underlying resource; see the list property for the full modelling rules.
    *
-   * Together with `type` (or `customType`) and `visibility`, `purpose` forms the uniqueness
-   * key for entries in the definitions list.
+   * Together with `type` (or `customType`), `mediaType`, and `visibility`, `purpose` forms the
+   * uniqueness key for entries in the definitions list.
    *
    * MUST be a valid [Concept ID](../concepts/identifiers.md#concept-id). The `ord:` namespace is reserved for
    * values standardized by the ORD specification itself; custom values MUST use a vendor- or
@@ -340,8 +340,8 @@ public class ApiResourceDefinition {
    * All entries in the definitions list, with or without `purpose`, MUST describe the same
    * underlying resource; see the list property for the full modelling rules.
    *
-   * Together with `type` (or `customType`) and `visibility`, `purpose` forms the uniqueness
-   * key for entries in the definitions list.
+   * Together with `type` (or `customType`), `mediaType`, and `visibility`, `purpose` forms the
+   * uniqueness key for entries in the definitions list.
    *
    * MUST be a valid [Concept ID](../concepts/identifiers.md#concept-id). The `ord:` namespace is reserved for
    * values standardized by the ORD specification itself; custom values MUST use a vendor- or

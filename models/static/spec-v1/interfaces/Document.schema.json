@@ -41,10 +41,11 @@
                 "1.14",
                 "1.15",
                 "1.16",
-                "1.17"
+                "1.17",
+                "1.18"
             ],
             "examples": [
-                "1.17"
+                "1.18"
             ]
         },
         "description": {
@@ -302,8 +303,9 @@
                 "localId": {
                     "type": "string",
                     "x-introduced-in-version": "1.2.1",
-                    "description": "The locally unique ID under which this resource can be looked up / resolved in the described system itself.\nUnlike the ORD ID it's not globally unique, but it may be useful to document the original ID / technical name.\n\nIt MAY also be used as the `<resourceName>` fragment in the ORD ID, IF it can fulfill the charset and length limitations within the ORD ID.\nBut since this is not always possible, no assumptions MUST be made about the local ID being the same as the `<resourceName>` fragment in the ORD ID.",
-                    "maxLength": 255,
+                    "description": "The locally unique ID under which this resource can be looked up / resolved in the described system itself.\nUnlike the ORD ID it's not globally unique, but it may be useful to document the original ID / technical name.\n\nIt MAY also be used as the `<resourceName>` fragment in the ORD ID, IF it can fulfill the charset and length limitations within the ORD ID.\nBut since this is not always possible, no assumptions MUST be made about the local ID being the same as the `<resourceName>` fragment in the ORD ID.\n\nThe local ID is defined by the described system.\nIt MUST NOT contain line breaks or exceed 4096 characters.",
+                    "pattern": "^[^\\n\\r]*$",
+                    "maxLength": 4096,
                     "examples": [
                         "SuccessFactorsRecruiting",
                         "91cd9972-c05d-4d29-8b6e-dbef2a2d48e9"
@@ -314,8 +316,8 @@
                     "description": "Correlation IDs can be used to create a reference to related data in other repositories (especially to the system of record).\n\nThey express an \"identity\" / \"equals\" / \"mappable\" relationship to the target ID.\n\nIf a \"part of\" relationship needs to be expressed, use the `partOfGroups` assignment instead.\n\nMUST be a valid [Correlation ID](../concepts/identifiers.md#correlation-id).",
                     "items": {
                         "type": "string",
-                        "pattern": "^([a-z0-9]+(?:[.][a-z0-9]+)*):([a-zA-Z0-9._\\-\\/]+):([a-zA-Z0-9._\\-\\/]+)$",
-                        "maxLength": 255
+                        "pattern": "^([a-z0-9]+(?:[.][a-z0-9]+)*):([a-zA-Z0-9._\\-\\/]+):([^\\n\\r]+)$",
+                        "maxLength": 4096
                     },
                     "examples": [
                         [
@@ -445,7 +447,7 @@
                 "vendor": {
                     "type": "string",
                     "description": "Vendor / organization to which ownership of the resources in the `Package` is currently attributed.\nThis value is authoritative for current ownership attribution and is independent of the namespaces of the resource ORD IDs.\nIt MUST NOT be derived from those namespaces.\n\nMUST be a valid reference to a [Vendor](#vendor) ORD ID.\n\nMUST be set to `customer:vendor:Customer:` if ownership of the Package contents is attributed to the customer / user.\n\nMUST be set to a registered partner vendor if ownership of the Package contents is attributed to a partner / third party.",
-                    "pattern": "^([a-z0-9]+(?:[.][a-z0-9]+)*):(vendor):([a-zA-Z0-9._\\-]+):()$",
+                    "pattern": "^([a-z0-9]+(?:[.][a-z0-9]+)?):(vendor):([a-zA-Z0-9._\\-]+):()$",
                     "maxLength": 256,
                     "x-association-target": [
                         "#/definitions/Vendor/ordId"
@@ -753,8 +755,9 @@
                 "localId": {
                     "type": "string",
                     "x-introduced-in-version": "1.2.1",
-                    "description": "The locally unique ID under which this resource can be looked up / resolved in the described system itself.\nUnlike the ORD ID it's not globally unique, but it may be useful to document the original ID / technical name.\n\nIt MAY also be used as the `<resourceName>` fragment in the ORD ID, IF it can fulfill the charset and length limitations within the ORD ID.\nBut since this is not always possible, no assumptions MUST be made about the local ID being the same as the `<resourceName>` fragment in the ORD ID.",
-                    "maxLength": 255,
+                    "description": "The locally unique ID under which this resource can be looked up / resolved in the described system itself.\nUnlike the ORD ID it's not globally unique, but it may be useful to document the original ID / technical name.\n\nIt MAY also be used as the `<resourceName>` fragment in the ORD ID, IF it can fulfill the charset and length limitations within the ORD ID.\nBut since this is not always possible, no assumptions MUST be made about the local ID being the same as the `<resourceName>` fragment in the ORD ID.\n\nThe local ID is defined by the described system.\nIt MUST NOT contain line breaks or exceed 4096 characters.",
+                    "pattern": "^[^\\n\\r]*$",
+                    "maxLength": 4096,
                     "examples": [
                         "SuccessFactorsRecruiting",
                         "91cd9972-c05d-4d29-8b6e-dbef2a2d48e9"
@@ -765,8 +768,8 @@
                     "description": "Correlation IDs can be used to create a reference to related data in other repositories (especially to the system of record).\n\nThey express an \"identity\" / \"equals\" / \"mappable\" relationship to the target ID.\n\nIf a \"part of\" relationship needs to be expressed, use the `partOfGroups` assignment instead.\n\nMUST be a valid [Correlation ID](../concepts/identifiers.md#correlation-id).",
                     "items": {
                         "type": "string",
-                        "pattern": "^([a-z0-9]+(?:[.][a-z0-9]+)*):([a-zA-Z0-9._\\-\\/]+):([a-zA-Z0-9._\\-\\/]+)$",
-                        "maxLength": 255
+                        "pattern": "^([a-z0-9]+(?:[.][a-z0-9]+)*):([a-zA-Z0-9._\\-\\/]+):([^\\n\\r]+)$",
+                        "maxLength": 4096
                     },
                     "examples": [
                         [
@@ -931,8 +934,9 @@
                 "localId": {
                     "type": "string",
                     "x-introduced-in-version": "1.2.1",
-                    "description": "The locally unique ID under which this resource can be looked up / resolved in the described system itself.\nUnlike the ORD ID it's not globally unique, but it may be useful to document the original ID / technical name.\n\nIt MAY also be used as the `<resourceName>` fragment in the ORD ID, IF it can fulfill the charset and length limitations within the ORD ID.\nBut since this is not always possible, no assumptions MUST be made about the local ID being the same as the `<resourceName>` fragment in the ORD ID.",
-                    "maxLength": 255,
+                    "description": "The locally unique ID under which this resource can be looked up / resolved in the described system itself.\nUnlike the ORD ID it's not globally unique, but it may be useful to document the original ID / technical name.\n\nIt MAY also be used as the `<resourceName>` fragment in the ORD ID, IF it can fulfill the charset and length limitations within the ORD ID.\nBut since this is not always possible, no assumptions MUST be made about the local ID being the same as the `<resourceName>` fragment in the ORD ID.\n\nThe local ID is defined by the described system.\nIt MUST NOT contain line breaks or exceed 4096 characters.",
+                    "pattern": "^[^\\n\\r]*$",
+                    "maxLength": 4096,
                     "examples": [
                         "API_BILL_OF_MATERIAL_SRV"
                     ]
@@ -942,8 +946,8 @@
                     "description": "Correlation IDs can be used to create a reference to related data in other repositories (especially to the system of record).\n\nThey express an \"identity\" / \"equals\" / \"mappable\" relationship to the target ID.\n\nIf a \"part of\" relationship needs to be expressed, use the `partOfGroups` assignment instead.\n\nMUST be a valid [Correlation ID](../concepts/identifiers.md#correlation-id).",
                     "items": {
                         "type": "string",
-                        "pattern": "^([a-z0-9]+(?:[.][a-z0-9]+)*):([a-zA-Z0-9._\\-\\/]+):([a-zA-Z0-9._\\-\\/]+)$",
-                        "maxLength": 255
+                        "pattern": "^([a-z0-9]+(?:[.][a-z0-9]+)*):([a-zA-Z0-9._\\-\\/]+):([^\\n\\r]+)$",
+                        "maxLength": 4096
                     },
                     "examples": [
                         [
@@ -1324,7 +1328,7 @@
                 },
                 "resourceDefinitions": {
                     "type": "array",
-                    "description": "List of available machine-readable definitions, which describe the resource in detail.\nSee also [Resource Definitions](../index.md#resource-definitions) for more context.\n\nEvery entry MUST describe the *same* underlying resource. Allowed variations are alternative\nrepresentations (different formats) and complementary artifacts distinguished by `purpose`\n(e.g. overlays, AI-enriched variants, agent-security-permissions views).\nThis list MUST NOT be used to bundle multiple distinct resources under a single ORD resource.\nModel those as separate ORD resources instead.\n\nThe entry without a `purpose` value is the primary/default definition for its `(type, visibility)`;\nconsumers that don't filter by `purpose` MUST fall back to it. There SHOULD be exactly one such\ndefault per `(type, visibility)` combination.\n\nThe combination of `type` (or `customType` for `type: \"custom\"`), `purpose`, and `visibility` MUST\nbe unique within the list.\n\nIt is RECOMMENDED to provide the definitions as they enable machine-readable use cases.\nIf the definitions are added or changed, the `version` MUST be incremented.\nAn ORD aggregator MAY only (re)fetch the definitions again when the `version` was incremented.",
+                    "description": "List of available machine-readable definitions, which describe the resource in detail.\nSee also [Resource Definitions](../index.md#resource-definitions) for more context.\n\nEvery entry MUST describe the *same* underlying resource.\nAllowed variations are alternative representations and complementary artifacts.\nEach entry's role MUST be identified by its `type` and, if the type alone is not sufficient, by its `purpose` (e.g. overlays, AI-enriched variants, agent-security-permissions views).\nThis list MUST NOT be used to bundle multiple distinct resources under a single ORD resource.\nModel those as separate ORD resources instead.\n\nThe entry without a `purpose` value is the primary/default definition for its `(type, mediaType, visibility)`;\nconsumers that don't filter by `purpose` MUST fall back to it. There SHOULD be exactly one such\ndefault per `(type, mediaType, visibility)` combination.\n\nThe combination of `type` (or `customType` for `type: \"custom\"`), `mediaType`, `purpose`, and\n`visibility` MUST be unique within the list.\n\nIt is RECOMMENDED to provide the definitions as they enable machine-readable use cases.\nIf the definitions are added or changed, the `version` MUST be incremented.\nAn ORD aggregator MAY only (re)fetch the definitions again when the `version` was incremented.",
                     "items": {
                         "$ref": "#/definitions/ApiResourceDefinition"
                     }
@@ -1386,8 +1390,8 @@
                 },
                 "responsible": {
                     "type": "string",
-                    "pattern": "^([a-z0-9]+(?:[.][a-z0-9]+)*):([a-zA-Z0-9._\\-\\/]+):([a-zA-Z0-9._\\-\\/]+)$",
-                    "maxLength": 255,
+                    "pattern": "^([a-z0-9]+(?:[.][a-z0-9]+)*):([a-zA-Z0-9._\\-\\/]+):([^\\n\\r]+)$",
+                    "maxLength": 4096,
                     "x-introduced-in-version": "1.8.0",
                     "description": "Contains typically the organization that is responsible in the sense of RACI matrix for this ORD resource. This includes support and feature requests. It is maintained as correlation id to for example support components.",
                     "examples": [
@@ -1830,8 +1834,9 @@
                 "localId": {
                     "type": "string",
                     "x-introduced-in-version": "1.2.1",
-                    "description": "The locally unique ID under which this resource can be looked up / resolved in the described system itself.\nUnlike the ORD ID it's not globally unique, but it may be useful to document the original ID / technical name.\n\nIt MAY also be used as the `<resourceName>` fragment in the ORD ID, IF it can fulfill the charset and length limitations within the ORD ID.\nBut since this is not always possible, no assumptions MUST be made about the local ID being the same as the `<resourceName>` fragment in the ORD ID.",
-                    "maxLength": 255,
+                    "description": "The locally unique ID under which this resource can be looked up / resolved in the described system itself.\nUnlike the ORD ID it's not globally unique, but it may be useful to document the original ID / technical name.\n\nIt MAY also be used as the `<resourceName>` fragment in the ORD ID, IF it can fulfill the charset and length limitations within the ORD ID.\nBut since this is not always possible, no assumptions MUST be made about the local ID being the same as the `<resourceName>` fragment in the ORD ID.\n\nThe local ID is defined by the described system.\nIt MUST NOT contain line breaks or exceed 4096 characters.",
+                    "pattern": "^[^\\n\\r]*$",
+                    "maxLength": 4096,
                     "examples": [
                         "BusinessEvents_SubscriptionEvents"
                     ]
@@ -1841,8 +1846,8 @@
                     "description": "Correlation IDs can be used to create a reference to related data in other repositories (especially to the system of record).\n\nThey express an \"identity\" / \"equals\" / \"mappable\" relationship to the target ID.\n\nIf a \"part of\" relationship needs to be expressed, use the `partOfGroups` assignment instead.\n\nMUST be a valid [Correlation ID](../concepts/identifiers.md#correlation-id).",
                     "items": {
                         "type": "string",
-                        "pattern": "^([a-z0-9]+(?:[.][a-z0-9]+)*):([a-zA-Z0-9._\\-\\/]+):([a-zA-Z0-9._\\-\\/]+)$",
-                        "maxLength": 255
+                        "pattern": "^([a-z0-9]+(?:[.][a-z0-9]+)*):([a-zA-Z0-9._\\-\\/]+):([^\\n\\r]+)$",
+                        "maxLength": 4096
                     },
                     "examples": [
                         [
@@ -2113,7 +2118,7 @@
                 },
                 "resourceDefinitions": {
                     "type": "array",
-                    "description": "List of available machine-readable definitions, which describe the resource in detail.\nSee also [Resource Definitions](../index.md#resource-definitions) for more context.\n\nEvery entry MUST describe the *same* underlying resource. Allowed variations are alternative\nrepresentations (different formats) and complementary artifacts distinguished by `purpose`\n(e.g. overlays, AI-enriched variants, agent-security-permissions views).\nThis list MUST NOT be used to bundle multiple distinct resources under a single ORD resource.\nModel those as separate ORD resources instead.\n\nThe entry without a `purpose` value is the primary/default definition for its `(type, visibility)`;\nconsumers that don't filter by `purpose` MUST fall back to it. There SHOULD be exactly one such\ndefault per `(type, visibility)` combination.\n\nThe combination of `type` (or `customType` for `type: \"custom\"`), `purpose`, and `visibility` MUST\nbe unique within the list.\n\nIt is RECOMMENDED to provide the definitions as they enable machine-readable use cases.\nIf the definitions are added or changed, the `version` MUST be incremented.\nAn ORD aggregator MAY only (re)fetch the definitions again when the `version` was incremented.",
+                    "description": "List of available machine-readable definitions, which describe the resource in detail.\nSee also [Resource Definitions](../index.md#resource-definitions) for more context.\n\nEvery entry MUST describe the *same* underlying resource.\nAllowed variations are alternative representations and complementary artifacts.\nEach entry's role MUST be identified by its `type` and, if the type alone is not sufficient, by its `purpose` (e.g. overlays, AI-enriched variants, agent-security-permissions views).\nThis list MUST NOT be used to bundle multiple distinct resources under a single ORD resource.\nModel those as separate ORD resources instead.\n\nThe entry without a `purpose` value is the primary/default definition for its `(type, mediaType, visibility)`;\nconsumers that don't filter by `purpose` MUST fall back to it. There SHOULD be exactly one such\ndefault per `(type, mediaType, visibility)` combination.\n\nThe combination of `type` (or `customType` for `type: \"custom\"`), `mediaType`, `purpose`, and\n`visibility` MUST be unique within the list.\n\nIt is RECOMMENDED to provide the definitions as they enable machine-readable use cases.\nIf the definitions are added or changed, the `version` MUST be incremented.\nAn ORD aggregator MAY only (re)fetch the definitions again when the `version` was incremented.",
                     "items": {
                         "$ref": "#/definitions/EventResourceDefinition"
                     }
@@ -2179,8 +2184,8 @@
                 },
                 "responsible": {
                     "type": "string",
-                    "pattern": "^([a-z0-9]+(?:[.][a-z0-9]+)*):([a-zA-Z0-9._\\-\\/]+):([a-zA-Z0-9._\\-\\/]+)$",
-                    "maxLength": 255,
+                    "pattern": "^([a-z0-9]+(?:[.][a-z0-9]+)*):([a-zA-Z0-9._\\-\\/]+):([^\\n\\r]+)$",
+                    "maxLength": 4096,
                     "x-introduced-in-version": "1.8.0",
                     "description": "Contains typically the organization that is responsible in the sense of RACI matrix for this ORD resource. This includes support and feature requests. It is maintained as correlation id to for example support components.",
                     "examples": [
@@ -2556,7 +2561,7 @@
             "type": "object",
             "title": "Entity Type",
             "x-ums-type": "root",
-            "description": "An [**Entity Type**](../concepts/grouping-and-bundling#entity-type) describes either a business concept / term or an underlying conceptual model (e.g. a business object / domain model).\nEntity Types can be related to API & Event resources, Data Products and other Entity Types, connecting exposed resources to business semantics.\n\nTo learn more about the concept, see [Entity Type](../concepts/grouping-and-bundling#entity-type).",
+            "description": "An [**Entity Type**](../concepts/grouping-and-bundling#entity-type) describes either a business concept / term or an underlying conceptual model (e.g. a business object / domain model).\nEntity Types can be related to API & Event resources, Data Products and other Entity Types, connecting exposed resources to business semantics.\n\nTo learn more about the concept, see [Entity Type](../concepts/grouping-and-bundling#entity-type) and [Ontologies and Entity Types](../concepts/ontologies.md).",
             "x-introduced-in-version": "1.8.0",
             "properties": {
                 "ordId": {
@@ -2573,8 +2578,9 @@
                 "localId": {
                     "type": "string",
                     "x-introduced-in-version": "1.2.1",
-                    "description": "The locally unique ID under which this resource can be looked up / resolved in the described system itself.\nUnlike the ORD ID it's not globally unique, but it may be useful to document the original ID / technical name.\n\nIt MAY also be used as the `<resourceName>` fragment in the ORD ID, IF it can fulfill the charset and length limitations within the ORD ID.\nBut since this is not always possible, no assumptions MUST be made about the local ID being the same as the `<resourceName>` fragment in the ORD ID.",
-                    "maxLength": 255,
+                    "description": "The locally unique ID under which this resource can be looked up / resolved in the described system itself.\nUnlike the ORD ID it's not globally unique, but it may be useful to document the original ID / technical name.\n\nIt MAY also be used as the `<resourceName>` fragment in the ORD ID, IF it can fulfill the charset and length limitations within the ORD ID.\nBut since this is not always possible, no assumptions MUST be made about the local ID being the same as the `<resourceName>` fragment in the ORD ID.\n\nThe local ID is defined by the described system.\nIt MUST NOT contain line breaks or exceed 4096 characters.",
+                    "pattern": "^[^\\n\\r]*$",
+                    "maxLength": 4096,
                     "examples": [
                         "BusinessPartner",
                         "CostCenter",
@@ -2586,8 +2592,8 @@
                     "description": "Correlation IDs can be used to create a reference to related data in other repositories (especially to the system of record).\n\nThey express an \"identity\" / \"equals\" / \"mappable\" relationship to the target ID.\n\nIf a \"part of\" relationship needs to be expressed, use the `partOfGroups` assignment instead.\n\nMUST be a valid [Correlation ID](../concepts/identifiers.md#correlation-id).",
                     "items": {
                         "type": "string",
-                        "pattern": "^([a-z0-9]+(?:[.][a-z0-9]+)*):([a-zA-Z0-9._\\-\\/]+):([a-zA-Z0-9._\\-\\/]+)$",
-                        "maxLength": 255
+                        "pattern": "^([a-z0-9]+(?:[.][a-z0-9]+)*):([a-zA-Z0-9._\\-\\/]+):([^\\n\\r]+)$",
+                        "maxLength": 4096
                     },
                     "examples": [
                         [
@@ -3052,8 +3058,9 @@
                 "localId": {
                     "type": "string",
                     "x-introduced-in-version": "1.2.1",
-                    "description": "The locally unique ID under which this resource can be looked up / resolved in the described system itself.\nUnlike the ORD ID it's not globally unique, but it may be useful to document the original ID / technical name.\n\nIt MAY also be used as the `<resourceName>` fragment in the ORD ID, IF it can fulfill the charset and length limitations within the ORD ID.\nBut since this is not always possible, no assumptions MUST be made about the local ID being the same as the `<resourceName>` fragment in the ORD ID.",
-                    "maxLength": 255,
+                    "description": "The locally unique ID under which this resource can be looked up / resolved in the described system itself.\nUnlike the ORD ID it's not globally unique, but it may be useful to document the original ID / technical name.\n\nIt MAY also be used as the `<resourceName>` fragment in the ORD ID, IF it can fulfill the charset and length limitations within the ORD ID.\nBut since this is not always possible, no assumptions MUST be made about the local ID being the same as the `<resourceName>` fragment in the ORD ID.\n\nThe local ID is defined by the described system.\nIt MUST NOT contain line breaks or exceed 4096 characters.",
+                    "pattern": "^[^\\n\\r]*$",
+                    "maxLength": 4096,
                     "examples": [
                         "CustomerOrder"
                     ]
@@ -3064,8 +3071,8 @@
                     "description": "Correlation IDs can be used to create a reference to related data in other repositories (especially to the system of record).\n\nThey express an \"identity\" / \"equals\" / \"mappable\" relationship to the target ID.\n\nIf a \"part of\" relationship needs to be expressed, use the `partOfGroups` assignment instead.\n\nMUST be a valid [Correlation ID](../concepts/identifiers.md#correlation-id).",
                     "items": {
                         "type": "string",
-                        "pattern": "^([a-z0-9]+(?:[.][a-z0-9]+)*):([a-zA-Z0-9._\\-\\/]+):([a-zA-Z0-9._\\-\\/]+)$",
-                        "maxLength": 255
+                        "pattern": "^([a-z0-9]+(?:[.][a-z0-9]+)*):([a-zA-Z0-9._\\-\\/]+):([^\\n\\r]+)$",
+                        "maxLength": 4096
                     },
                     "examples": [
                         [
@@ -3444,8 +3451,8 @@
                 },
                 "responsible": {
                     "type": "string",
-                    "pattern": "^([a-z0-9]+(?:[.][a-z0-9]+)*):([a-zA-Z0-9._\\-\\/]+):([a-zA-Z0-9._\\-\\/]+)$",
-                    "maxLength": 255,
+                    "pattern": "^([a-z0-9]+(?:[.][a-z0-9]+)*):([a-zA-Z0-9._\\-\\/]+):([^\\n\\r]+)$",
+                    "maxLength": 4096,
                     "x-introduced-in-version": "1.8.0",
                     "description": "Contains typically the organization that is responsible in the sense of RACI matrix for this ORD resource. This includes support and feature requests. It is maintained as correlation id to for example support components.",
                     "examples": [
@@ -4004,7 +4011,7 @@
                     "type": "string",
                     "x-feature-status": "alpha",
                     "x-introduced-in-version": "1.15.0",
-                    "description": "Marks a resource definition as a *complementary* variant of the resource's default definition,\nfor example an overlay, an AI-enriched variant, or an agent-security-permissions view.\nAll entries in the definitions list, with or without `purpose`, MUST describe the same\nunderlying resource; see the list property for the full modelling rules.\n\nTogether with `type` (or `customType`) and `visibility`, `purpose` forms the uniqueness\nkey for entries in the definitions list.\n\nMUST be a valid [Concept ID](../concepts/identifiers.md#concept-id). The `ord:` namespace is reserved for\nvalues standardized by the ORD specification itself; custom values MUST use a vendor- or\nproduct-specific namespace prefix (e.g. `foo.bar:my-purpose`).",
+                    "description": "Marks a resource definition as a *complementary* variant of the resource's default definition,\nfor example an overlay, an AI-enriched variant, or an agent-security-permissions view.\nAll entries in the definitions list, with or without `purpose`, MUST describe the same\nunderlying resource; see the list property for the full modelling rules.\n\nTogether with `type` (or `customType`), `mediaType`, and `visibility`, `purpose` forms the\nuniqueness key for entries in the definitions list.\n\nMUST be a valid [Concept ID](../concepts/identifiers.md#concept-id). The `ord:` namespace is reserved for\nvalues standardized by the ORD specification itself; custom values MUST use a vendor- or\nproduct-specific namespace prefix (e.g. `foo.bar:my-purpose`).",
                     "anyOf": [
                         {
                             "type": "string",
@@ -4138,7 +4145,7 @@
                     "type": "string",
                     "x-feature-status": "alpha",
                     "x-introduced-in-version": "1.15.0",
-                    "description": "Marks a resource definition as a *complementary* variant of the resource's default definition,\nfor example an overlay, an AI-enriched variant, or an agent-security-permissions view.\nAll entries in the definitions list, with or without `purpose`, MUST describe the same\nunderlying resource; see the list property for the full modelling rules.\n\nTogether with `type` (or `customType`) and `visibility`, `purpose` forms the uniqueness\nkey for entries in the definitions list.\n\nMUST be a valid [Concept ID](../concepts/identifiers.md#concept-id). The `ord:` namespace is reserved for\nvalues standardized by the ORD specification itself; custom values MUST use a vendor- or\nproduct-specific namespace prefix (e.g. `foo.bar:my-purpose`).",
+                    "description": "Marks a resource definition as a *complementary* variant of the resource's default definition,\nfor example an overlay, an AI-enriched variant, or an agent-security-permissions view.\nAll entries in the definitions list, with or without `purpose`, MUST describe the same\nunderlying resource; see the list property for the full modelling rules.\n\nTogether with `type` (or `customType`), `mediaType`, and `visibility`, `purpose` forms the\nuniqueness key for entries in the definitions list.\n\nMUST be a valid [Concept ID](../concepts/identifiers.md#concept-id). The `ord:` namespace is reserved for\nvalues standardized by the ORD specification itself; custom values MUST use a vendor- or\nproduct-specific namespace prefix (e.g. `foo.bar:my-purpose`).",
                     "anyOf": [
                         {
                             "type": "string",
@@ -4188,8 +4195,9 @@
                 "localId": {
                     "type": "string",
                     "x-introduced-in-version": "1.2.1",
-                    "description": "The locally unique ID under which this resource can be looked up / resolved in the described system itself.\nUnlike the ORD ID it's not globally unique, but it may be useful to document the original ID / technical name.\n\nIt MAY also be used as the `<resourceName>` fragment in the ORD ID, IF it can fulfill the charset and length limitations within the ORD ID.\nBut since this is not always possible, no assumptions MUST be made about the local ID being the same as the `<resourceName>` fragment in the ORD ID.",
-                    "maxLength": 255,
+                    "description": "The locally unique ID under which this resource can be looked up / resolved in the described system itself.\nUnlike the ORD ID it's not globally unique, but it may be useful to document the original ID / technical name.\n\nIt MAY also be used as the `<resourceName>` fragment in the ORD ID, IF it can fulfill the charset and length limitations within the ORD ID.\nBut since this is not always possible, no assumptions MUST be made about the local ID being the same as the `<resourceName>` fragment in the ORD ID.\n\nThe local ID is defined by the described system.\nIt MUST NOT contain line breaks or exceed 4096 characters.",
+                    "pattern": "^[^\\n\\r]*$",
+                    "maxLength": 4096,
                     "examples": [
                         "SuccessFactorsRecruiting",
                         "91cd9972-c05d-4d29-8b6e-dbef2a2d48e9"
@@ -4200,8 +4208,8 @@
                     "description": "Correlation IDs can be used to create a reference to related data in other repositories (especially to the system of record).\n\nThey express an \"identity\" / \"equals\" / \"mappable\" relationship to the target ID.\n\nIf a \"part of\" relationship needs to be expressed, use the `partOfGroups` assignment instead.\n\nMUST be a valid [Correlation ID](../concepts/identifiers.md#correlation-id).",
                     "items": {
                         "type": "string",
-                        "pattern": "^([a-z0-9]+(?:[.][a-z0-9]+)*):([a-zA-Z0-9._\\-\\/]+):([a-zA-Z0-9._\\-\\/]+)$",
-                        "maxLength": 255
+                        "pattern": "^([a-z0-9]+(?:[.][a-z0-9]+)*):([a-zA-Z0-9._\\-\\/]+):([^\\n\\r]+)$",
+                        "maxLength": 4096
                     },
                     "examples": [
                         [
@@ -4365,8 +4373,8 @@
                 },
                 "responsible": {
                     "type": "string",
-                    "pattern": "^([a-z0-9]+(?:[.][a-z0-9]+)*):([a-zA-Z0-9._\\-\\/]+):([a-zA-Z0-9._\\-\\/]+)$",
-                    "maxLength": 255,
+                    "pattern": "^([a-z0-9]+(?:[.][a-z0-9]+)*):([a-zA-Z0-9._\\-\\/]+):([^\\n\\r]+)$",
+                    "maxLength": 4096,
                     "x-introduced-in-version": "1.8.0",
                     "description": "Contains typically the organization that is responsible in the sense of RACI matrix for this ORD resource. This includes support and feature requests. It is maintained as correlation id to for example support components.",
                     "examples": [
@@ -4684,6 +4692,15 @@
                         ]
                     ]
                 },
+                "definitions": {
+                    "type": "array",
+                    "x-feature-status": "beta",
+                    "x-introduced-in-version": "1.18.0",
+                    "description": "Optional list of machine-readable definitions that describe the Agent itself, independently of its exposed API protocols.\nAll entries MUST describe the same Agent; different types MAY provide complementary information.\n\nThe entry without a `purpose` value is the primary/default definition for its `type`, `mediaType`, and effective `visibility`;\nconsumers that don't filter by `purpose` MUST fall back to it.\nThere SHOULD be exactly one such default per `type`, `mediaType`, and effective `visibility` combination.\nThe combination of `type`, `mediaType`, `purpose`, and effective `visibility` MUST be unique within the list.\n\nA2A Agent Cards MUST be provided through the exposed API Resource's `resourceDefinitions`.\n\nChanges to pre-delivered definitions MUST increment the Agent's `version`.\nRuntime customizations follow [Versioning and Lifecycle](../concepts/versioning-and-lifecycle.md#the-version-field).",
+                    "items": {
+                        "$ref": "#/definitions/AgentDefinition"
+                    }
+                },
                 "links": {
                     "type": "array",
                     "description": "Generic Links with arbitrary meaning and content.",
@@ -4724,6 +4741,107 @@
             ],
             "x-recommended": [
                 "lastUpdate"
+            ]
+        },
+        "AgentDefinition": {
+            "type": "object",
+            "title": "Agent Definition",
+            "x-feature-status": "beta",
+            "x-introduced-in-version": "1.18.0",
+            "x-ums-type": "custom",
+            "description": "Reference to machine-readable information describing the Agent itself, independently of its exposed API protocols.",
+            "properties": {
+                "type": {
+                    "type": "string",
+                    "description": "MUST be a valid [Specification ID](../concepts/identifiers.md#specification-id) identifying the Agent definition format.",
+                    "pattern": "^([a-z0-9]+(?:[.][a-z0-9]+)*):([a-zA-Z0-9._\\-]+):(v0|v[1-9][0-9]*)$",
+                    "examples": [
+                        "example:agent-objectives:v1"
+                    ]
+                },
+                "mediaType": {
+                    "description": "The [Media Type](https://www.iana.org/assignments/media-types/media-types.xhtml) of the definition serialization format.\nA consuming application can use this information to know which file format parser it needs to use.\nFor example, for OpenAPI 3, it's valid to express the same definition in both YAML and JSON.\n\nIf no Media Type is registered for the referenced file,\n`text/plain` MAY be used for arbitrary plain-text and `application/octet-stream` for arbitrary binary data.\n",
+                    "type": "string",
+                    "pattern": "^(application|text)\\/[a-zA-Z0-9][a-zA-Z0-9.+\\-]*$",
+                    "examples": [
+                        "application/json",
+                        "text/plain",
+                        "application/xml"
+                    ]
+                },
+                "url": {
+                    "type": "string",
+                    "format": "uri-reference",
+                    "description": "[URL reference](https://tools.ietf.org/html/rfc3986#section-4.1) (URL or relative reference) to the resource definition file.\n\nIt is RECOMMENDED to provide a relative URL.\nIf relative, it is resolved against the ORD Document's root [`baseUrl`](#ord-document_baseurl) (the ORD provider base URL).",
+                    "examples": [
+                        "/definitions/fulfillment-agent-objectives.json"
+                    ]
+                },
+                "accessStrategies": {
+                    "type": "array",
+                    "description": "List of supported access strategies for retrieving metadata from the ORD provider.\nAn ORD Consumer/ORD Aggregator MAY choose any of the strategies.\n\nThe access strategies only apply to the metadata access and not the actual API access.\nThe actual access to the APIs for clients is described via Consumption Bundles.\n\nIf this property is not provided, the definition URL will be available through the same access strategy as this ORD document.\nIt is RECOMMENDED anyway that the attached metadata definitions are available with the same access strategies, to simplify the aggregator crawling process.",
+                    "items": {
+                        "$ref": "#/definitions/AccessStrategy"
+                    },
+                    "minItems": 1,
+                    "examples": [
+                        [
+                            {
+                                "type": "open"
+                            }
+                        ]
+                    ]
+                },
+                "visibility": {
+                    "type": "string",
+                    "description": "The visibility states who is allowed to \"see\" and access the resource definition, in case it differs from the resource visibility.\n\nIf not given, the resource definition has the same visibility as the resource it describes.\nThe visibility of a resource definition MUST be lower (more restrictive) than the visibility of the resource it describes.\nE.g. a public resource can have metadata definitions that are internal only. An internal resource can't declare to have a public metadata definition.\n\nThis makes it also possible to provide both a public and an internal metadata description of the resource,\nin case that some metadata must only be made accessible to internal consumers.",
+                    "oneOf": [
+                        {
+                            "const": "public",
+                            "description": "Metadata can be discovered and accessed by anyone, including customers, partners, and unauthenticated external parties.\n\nPublic resources typically come with stability guarantees, expressed via versioning and formal API lifecycle management. For more details see [Versioning and Lifecycle](../concepts/versioning-and-lifecycle.md).\n\nExample: A REST API that customers use to integrate with your SaaS product."
+                        },
+                        {
+                            "const": "internal",
+                            "description": "Metadata can only be discovered and accessed by vendor internal consumers (e.g. applications or services of the same vendor).\nMUST NOT be made available to external parties or vendor customers.\n\nInternal resources are intended for integration between a vendors own applications and services.\nAPI stability and maturity are explicitly defined via the `releaseStatus` property, which is a separate concern from visibility.\n\nInternal resources MUST NOT be made available without checking the necessary access permissions.\nInternal resources MAY be published through an internal API Catalog if access permissions are ensured by it."
+                        },
+                        {
+                            "const": "private",
+                            "description": "Metadata should not be discoverable outside the application / service's own deployment scope (e.g., outside of the provider application or the same system namespace / system type).\nUsed for metadata completeness when describing implementation details or dependencies.\n\nPrivate resources usually have no stability guarantees and can change or be removed at any time.\nThese are typically implementation details not meant for consumption by other services.\n\nExample: Services only used within a microservice architecture or APIs that are only used for the own UIs, not for general consumption.\n\nPrivate resources MUST NOT be made discoverable or accessible outside the application / service's own deployment scope."
+                        }
+                    ]
+                },
+                "purpose": {
+                    "type": "string",
+                    "x-feature-status": "alpha",
+                    "x-introduced-in-version": "1.15.0",
+                    "description": "Marks a resource definition as a *complementary* variant of the resource's default definition,\nfor example an overlay, an AI-enriched variant, or an agent-security-permissions view.\nAll entries in the definitions list, with or without `purpose`, MUST describe the same\nunderlying resource; see the list property for the full modelling rules.\n\nTogether with `type` (or `customType`), `mediaType`, and `visibility`, `purpose` forms the\nuniqueness key for entries in the definitions list.\n\nMUST be a valid [Concept ID](../concepts/identifiers.md#concept-id). The `ord:` namespace is reserved for\nvalues standardized by the ORD specification itself; custom values MUST use a vendor- or\nproduct-specific namespace prefix (e.g. `foo.bar:my-purpose`).",
+                    "anyOf": [
+                        {
+                            "type": "string",
+                            "pattern": "^([a-z0-9]+(?:[.][a-z0-9]+)*):([a-zA-Z0-9._\\-\\/]+)$",
+                            "description": "Any valid [Concept ID](../concepts/identifiers.md#concept-id)."
+                        },
+                        {
+                            "const": "ord:ai-enrichment",
+                            "description": "The definition is enriched with additional metadata specifically for AI/agent consumption.\nThis may include enhanced descriptions, examples, or semantic annotations that help AI systems\nbetter understand and utilize the API or event resource.",
+                            "x-introduced-in-version": "1.15.0"
+                        },
+                        {
+                            "const": "ord:agent-security-permissions",
+                            "description": "The definition describes the security permissions an AI agent requires to access the resource.\nThis allows agent runtimes and consent flows to discover and request the appropriate\nauthorizations before the agent invokes the resource.",
+                            "x-introduced-in-version": "1.16.2"
+                        }
+                    ],
+                    "examples": [
+                        "ord:ai-enrichment"
+                    ]
+                }
+            },
+            "additionalProperties": false,
+            "required": [
+                "type",
+                "mediaType",
+                "url"
             ]
         },
         "Overlay": {
@@ -5205,8 +5323,8 @@
                     "description": "Correlation IDs can be used to create a reference to related data in other repositories (especially to the system of record).\n\nThey express an \"identity\" / \"equals\" / \"mappable\" relationship to the target ID.\n\nIf a \"part of\" relationship needs to be expressed, use the `partOfGroups` assignment instead.\n\nMUST be a valid [Correlation ID](../concepts/identifiers.md#correlation-id).",
                     "items": {
                         "type": "string",
-                        "pattern": "^([a-z0-9]+(?:[.][a-z0-9]+)*):([a-zA-Z0-9._\\-\\/]+):([a-zA-Z0-9._\\-\\/]+)$",
-                        "maxLength": 255
+                        "pattern": "^([a-z0-9]+(?:[.][a-z0-9]+)*):([a-zA-Z0-9._\\-\\/]+):([^\\n\\r]+)$",
+                        "maxLength": 4096
                     },
                     "examples": [
                         [
@@ -5241,7 +5359,7 @@
                 "vendor": {
                     "type": "string",
                     "description": "Vendor / organization that is responsible for the Product.\n\nMUST be a valid reference to a [Vendor](#vendor) ORD ID.",
-                    "pattern": "^([a-z0-9]+(?:[.][a-z0-9]+)*):(vendor):([a-zA-Z0-9._\\-]+):()$",
+                    "pattern": "^([a-z0-9]+(?:[.][a-z0-9]+)?):(vendor):([a-zA-Z0-9._\\-]+):()$",
                     "maxLength": 256,
                     "x-association-target": [
                         "#/definitions/Vendor/ordId"
@@ -5312,8 +5430,9 @@
                 "localId": {
                     "type": "string",
                     "x-introduced-in-version": "1.2.1",
-                    "description": "The locally unique ID under which this resource can be looked up / resolved in the described system itself.\nUnlike the ORD ID it's not globally unique, but it may be useful to document the original ID / technical name.\n\nIt MAY also be used as the `<resourceName>` fragment in the ORD ID, IF it can fulfill the charset and length limitations within the ORD ID.\nBut since this is not always possible, no assumptions MUST be made about the local ID being the same as the `<resourceName>` fragment in the ORD ID.",
-                    "maxLength": 255,
+                    "description": "The locally unique ID under which this resource can be looked up / resolved in the described system itself.\nUnlike the ORD ID it's not globally unique, but it may be useful to document the original ID / technical name.\n\nIt MAY also be used as the `<resourceName>` fragment in the ORD ID, IF it can fulfill the charset and length limitations within the ORD ID.\nBut since this is not always possible, no assumptions MUST be made about the local ID being the same as the `<resourceName>` fragment in the ORD ID.\n\nThe local ID is defined by the described system.\nIt MUST NOT contain line breaks or exceed 4096 characters.",
+                    "pattern": "^[^\\n\\r]*$",
+                    "maxLength": 4096,
                     "examples": [
                         "SuccessFactorsRecruiting",
                         "91cd9972-c05d-4d29-8b6e-dbef2a2d48e9"
@@ -5324,8 +5443,8 @@
                     "description": "Correlation IDs can be used to create a reference to related data in other repositories (especially to the system of record).\n\nThey express an \"identity\" / \"equals\" / \"mappable\" relationship to the target ID.\n\nIf a \"part of\" relationship needs to be expressed, use the `partOfGroups` assignment instead.\n\nMUST be a valid [Correlation ID](../concepts/identifiers.md#correlation-id).",
                     "items": {
                         "type": "string",
-                        "pattern": "^([a-z0-9]+(?:[.][a-z0-9]+)*):([a-zA-Z0-9._\\-\\/]+):([a-zA-Z0-9._\\-\\/]+)$",
-                        "maxLength": 255
+                        "pattern": "^([a-z0-9]+(?:[.][a-z0-9]+)*):([a-zA-Z0-9._\\-\\/]+):([^\\n\\r]+)$",
+                        "maxLength": 4096
                     },
                     "examples": [
                         [
@@ -5362,12 +5481,18 @@
                             "description": "Standardized capability representing an executable, multi-step workflow that orchestrates\none or more APIs. Typically defined via an [Arazzo](https://spec.openapis.org/arazzo/v1.0.0.html)\ndocument attached as a capability definition with `type: \"arazzo-v1\"`.\n\nWorkflow capabilities SHOULD list every API Resource they interact with in\n`relatedApiResources`, each with\n`relationType: \"ord:orchestrates\"`."
                         },
                         {
+                            "const": "ontology",
+                            "x-introduced-in-version": "1.18.0",
+                            "description": "Standardized capability representing a machine-readable ontology.\nAn ontology defines concepts, relationships, and constraints, ranging from conceptual domain models to data-aligned semantic models.\nA Capability with `type: \"ontology\"` SHOULD provide at least one definition.\nIts definitions SHOULD use `rdf-v1.1`, `rdfs-v1.1`, `owl-v2`, `shacl-v1.0`, `linkml`, `ossie-ontology`, `sap-csn-interop-effective-v1`, or an appropriate Specification ID.\nTo publish the same definition in several serializations, use the same `type` with different `mediaType` values.\nOWL ontology definitions and complementary SHACL shapes definitions MAY be published together.\nSee [Ontologies and Entity Types](../concepts/ontologies.md) for guidance on choosing a definition type, serializations, combined profiles, and content."
+                        },
+                        {
                             "const": "custom",
                             "description": "If chosen, `customType` MUST be provided."
                         }
                     ],
                     "examples": [
-                        "agent-skill"
+                        "agent-skill",
+                        "ontology"
                     ]
                 },
                 "customType": {
@@ -5534,8 +5659,8 @@
                 },
                 "responsible": {
                     "type": "string",
-                    "pattern": "^([a-z0-9]+(?:[.][a-z0-9]+)*):([a-zA-Z0-9._\\-\\/]+):([a-zA-Z0-9._\\-\\/]+)$",
-                    "maxLength": 255,
+                    "pattern": "^([a-z0-9]+(?:[.][a-z0-9]+)*):([a-zA-Z0-9._\\-\\/]+):([^\\n\\r]+)$",
+                    "maxLength": 4096,
                     "x-introduced-in-version": "1.17.0",
                     "description": "Contains typically the organization that is responsible in the sense of RACI matrix for this ORD resource. This includes support and feature requests. It is maintained as correlation id to for example support components.",
                     "examples": [
@@ -5670,7 +5795,7 @@
                 },
                 "definitions": {
                     "type": "array",
-                    "description": "List of available machine-readable definitions, which describe the resource in detail.\nSee also [Resource Definitions](../index.md#resource-definitions) for more context.\n\nEvery entry MUST describe the *same* underlying resource. Allowed variations are alternative\nrepresentations (different formats) and complementary artifacts distinguished by `purpose`\n(e.g. overlays, AI-enriched variants, agent-security-permissions views).\nThis list MUST NOT be used to bundle multiple distinct resources under a single ORD resource.\nModel those as separate ORD resources instead.\n\nThe entry without a `purpose` value is the primary/default definition for its `(type, visibility)`;\nconsumers that don't filter by `purpose` MUST fall back to it. There SHOULD be exactly one such\ndefault per `(type, visibility)` combination.\n\nThe combination of `type` (or `customType` for `type: \"custom\"`), `purpose`, and `visibility` MUST\nbe unique within the list.\n\nIt is RECOMMENDED to provide the definitions as they enable machine-readable use cases.\nIf the definitions are added or changed, the `version` MUST be incremented.\nAn ORD aggregator MAY only (re)fetch the definitions again when the `version` was incremented.",
+                    "description": "List of available machine-readable definitions, which describe the resource in detail.\nSee also [Resource Definitions](../index.md#resource-definitions) for more context.\n\nEvery entry MUST describe the *same* underlying resource.\nAllowed variations are alternative representations and complementary artifacts.\nEach entry's role MUST be identified by its `type` and, if the type alone is not sufficient, by its `purpose` (e.g. overlays, AI-enriched variants, agent-security-permissions views).\nThis list MUST NOT be used to bundle multiple distinct resources under a single ORD resource.\nModel those as separate ORD resources instead.\n\nThe entry without a `purpose` value is the primary/default definition for its `(type, mediaType, visibility)`;\nconsumers that don't filter by `purpose` MUST fall back to it. There SHOULD be exactly one such\ndefault per `(type, mediaType, visibility)` combination.\n\nThe combination of `type` (or `customType` for `type: \"custom\"`), `mediaType`, `purpose`, and\n`visibility` MUST be unique within the list.\n\nIt is RECOMMENDED to provide the definitions as they enable machine-readable use cases.\nIf the definitions are added or changed, the `version` MUST be incremented.\nAn ORD aggregator MAY only (re)fetch the definitions again when the `version` was incremented.",
                     "items": {
                         "$ref": "#/definitions/CapabilityDefinition"
                     }
@@ -5999,12 +6124,47 @@
                             "description": "[Arazzo Specification v1.0.0](https://spec.openapis.org/arazzo/v1.0.0.html) workflow document\ndescribing multi-step API interactions.\n\nThe `mediaType` MUST be set to `application/json` or `application/yaml`.\nThe capability `type` SHOULD be set to `workflow`."
                         },
                         {
+                            "const": "rdf-v1.1",
+                            "x-introduced-in-version": "1.18.0",
+                            "description": "A generic [RDF 1.1](https://www.w3.org/TR/rdf11-concepts/) graph for which no more specific definition type applies.\nThe `purpose` SHOULD identify the graph's role if that role is not otherwise clear.\n\nThe `mediaType` MUST identify an RDF 1.1 serialization of the graph.\nIt SHOULD be `text/turtle` (Turtle), `application/ld+json` (JSON-LD), or `application/rdf+xml` (RDF/XML).\nTo publish several serializations, add one definition per `mediaType` with the same `type`.\nThe capability `type` SHOULD be set to `ontology`."
+                        },
+                        {
+                            "const": "rdfs-v1.1",
+                            "x-introduced-in-version": "1.18.0",
+                            "description": "An RDF vocabulary or schema based on [RDF Schema 1.1](https://www.w3.org/TR/rdf-schema/).\n\nThe `mediaType` MUST identify an RDF 1.1 serialization of the graph.\nIt SHOULD be `text/turtle` (Turtle), `application/ld+json` (JSON-LD), or `application/rdf+xml` (RDF/XML).\nTo publish several serializations, add one definition per `mediaType` with the same `type`.\nThe capability `type` SHOULD be set to `ontology`."
+                        },
+                        {
+                            "const": "owl-v2",
+                            "x-introduced-in-version": "1.18.0",
+                            "description": "An [OWL 2](https://www.w3.org/TR/owl2-overview/) ontology represented as an RDF graph.\nThe graph can also contain RDF and RDFS terms without requiring additional definition types.\n\nThe `mediaType` MUST identify an RDF 1.1 serialization of the graph.\nIt SHOULD be `text/turtle` (Turtle), `application/ld+json` (JSON-LD), or `application/rdf+xml` (RDF/XML).\nTo publish several serializations, add one definition per `mediaType` with the same `type`.\nThe capability `type` SHOULD be set to `ontology`."
+                        },
+                        {
+                            "const": "shacl-v1.0",
+                            "x-introduced-in-version": "1.18.0",
+                            "description": "A [Shapes Constraint Language (SHACL)](https://www.w3.org/TR/shacl/) shapes graph for validating RDF data graphs.\nIt can refer to classes and properties defined with RDF Schema or OWL without implying OWL reasoning.\n\nThe `mediaType` MUST identify an RDF 1.1 serialization of the graph.\nIt SHOULD be `text/turtle` (Turtle), `application/ld+json` (JSON-LD), or `application/rdf+xml` (RDF/XML).\nTo publish several serializations, add one definition per `mediaType` with the same `type`.\nThe capability `type` SHOULD be set to `ontology`."
+                        },
+                        {
+                            "const": "linkml",
+                            "x-introduced-in-version": "1.18.0",
+                            "description": "A native [LinkML](https://linkml.io/linkml/) schema describing classes, properties, relationships, and constraints of a domain or data model.\nThis type identifies the LinkML schema, rather than a generated artifact such as JSON Schema, OWL, or SHACL.\n\nThe `mediaType` MUST be set to `application/yaml` or `application/json`.\nThe capability `type` SHOULD be set to `ontology`."
+                        },
+                        {
+                            "const": "ossie-ontology",
+                            "x-introduced-in-version": "1.18.0",
+                            "description": "A native [Apache Ossie ontology document](https://github.com/apache/ossie/blob/main/ontology/ontology.md) describing enterprise concepts, relationships, and business rules.\nThis type identifies the ontology format, rather than the separate Ossie core semantic-model or mapping formats.\nThe document MUST declare the applicable Ossie specification version in its `version` property.\nThe upstream ontology specification is currently in development; consumers need to check support for the declared version.\n\nThe `mediaType` MUST be set to `application/yaml` or `application/json`.\nThe capability `type` SHOULD be set to `ontology`."
+                        },
+                        {
+                            "const": "sap-csn-interop-effective-v1",
+                            "x-introduced-in-version": "1.18.0",
+                            "description": "[CSN Interop Effective](https://sap.github.io/csn-interop-specification/) is a standardized and interoperable\n[CSN](https://cap.cloud.sap/docs/cds/csn) export that can describe a complete CDS domain model.\n\nThe `mediaType` MUST be set to `application/json`.\nThe capability `type` SHOULD be set to `ontology`."
+                        },
+                        {
                             "const": "custom",
                             "description": "If chosen, a custom type MUST be provided via `customType`"
                         }
                     ],
                     "examples": [
-                        "custom"
+                        "owl-v2"
                     ]
                 },
                 "customType": {
@@ -6017,13 +6177,14 @@
                     ]
                 },
                 "mediaType": {
-                    "description": "The [Media Type](https://www.iana.org/assignments/media-types/media-types.xhtml) of the definition serialization format.\nA consuming application can use this information to know which file format parser it needs to use.\nFor example, for OpenAPI 3, it's valid to express the same definition in both YAML and JSON.\n\nIf no Media Type is registered for the referenced file,\n`text/plain` MAY be used for arbitrary plain-text and `application/octet-stream` for arbitrary binary data.\n",
+                    "description": "The [Media Type](https://www.iana.org/assignments/media-types/media-types.xhtml) of the definition serialization format.\nA consuming application can use this information to know which file format parser it needs to use.\nThe same definition can be published in several serializations, with one definition entry per `mediaType`.\n\nThe `mediaType` MUST match the definition `type`:\n`rdf-v1.1`, `rdfs-v1.1`, `owl-v2`, and `shacl-v1.0` MUST use an RDF 1.1 serialization, which SHOULD be `text/turtle`, `application/ld+json`, or `application/rdf+xml`.\n`linkml` and `ossie-ontology` MUST use `application/yaml` or `application/json`.\n`sap-csn-interop-effective-v1` and `sap.mdo:mdi-capability-definition:v1` MUST use `application/json`.\n`arazzo-v1` MUST use `application/json` or `application/yaml`.\n`agent-skill-zip` and `agent-plugin-zip` MUST use `application/zip`.\n\nIf no Media Type is registered for the referenced file,\n`text/plain` MAY be used for arbitrary plain-text and `application/octet-stream` for arbitrary binary data.\n",
                     "type": "string",
                     "pattern": "^(application|text)\\/[a-zA-Z0-9][a-zA-Z0-9.+\\-]*$",
                     "examples": [
                         "application/json",
-                        "text/plain",
-                        "application/xml"
+                        "text/turtle",
+                        "application/ld+json",
+                        "application/yaml"
                     ]
                 },
                 "url": {
@@ -6071,7 +6232,7 @@
                     "type": "string",
                     "x-feature-status": "alpha",
                     "x-introduced-in-version": "1.15.0",
-                    "description": "Marks a resource definition as a *complementary* variant of the resource's default definition,\nfor example an overlay, an AI-enriched variant, or an agent-security-permissions view.\nAll entries in the definitions list, with or without `purpose`, MUST describe the same\nunderlying resource; see the list property for the full modelling rules.\n\nTogether with `type` (or `customType`) and `visibility`, `purpose` forms the uniqueness\nkey for entries in the definitions list.\n\nMUST be a valid [Concept ID](../concepts/identifiers.md#concept-id). The `ord:` namespace is reserved for\nvalues standardized by the ORD specification itself; custom values MUST use a vendor- or\nproduct-specific namespace prefix (e.g. `foo.bar:my-purpose`).",
+                    "description": "Marks a resource definition as a *complementary* variant of the resource's default definition,\nfor example an overlay, an AI-enriched variant, or an agent-security-permissions view.\nAll entries in the definitions list, with or without `purpose`, MUST describe the same\nunderlying resource; see the list property for the full modelling rules.\n\nTogether with `type` (or `customType`), `mediaType`, and `visibility`, `purpose` forms the\nuniqueness key for entries in the definitions list.\n\nMUST be a valid [Concept ID](../concepts/identifiers.md#concept-id). The `ord:` namespace is reserved for\nvalues standardized by the ORD specification itself; custom values MUST use a vendor- or\nproduct-specific namespace prefix (e.g. `foo.bar:my-purpose`).",
                     "anyOf": [
                         {
                             "type": "string",
@@ -6120,8 +6281,9 @@
                 "localId": {
                     "type": "string",
                     "x-introduced-in-version": "1.2.1",
-                    "description": "The locally unique ID under which this resource can be looked up / resolved in the described system itself.\nUnlike the ORD ID it's not globally unique, but it may be useful to document the original ID / technical name.\n\nIt MAY also be used as the `<resourceName>` fragment in the ORD ID, IF it can fulfill the charset and length limitations within the ORD ID.\nBut since this is not always possible, no assumptions MUST be made about the local ID being the same as the `<resourceName>` fragment in the ORD ID.",
-                    "maxLength": 255,
+                    "description": "The locally unique ID under which this resource can be looked up / resolved in the described system itself.\nUnlike the ORD ID it's not globally unique, but it may be useful to document the original ID / technical name.\n\nIt MAY also be used as the `<resourceName>` fragment in the ORD ID, IF it can fulfill the charset and length limitations within the ORD ID.\nBut since this is not always possible, no assumptions MUST be made about the local ID being the same as the `<resourceName>` fragment in the ORD ID.\n\nThe local ID is defined by the described system.\nIt MUST NOT contain line breaks or exceed 4096 characters.",
+                    "pattern": "^[^\\n\\r]*$",
+                    "maxLength": 4096,
                     "examples": [
                         "SuccessFactorsRecruiting",
                         "91cd9972-c05d-4d29-8b6e-dbef2a2d48e9"
@@ -6132,8 +6294,8 @@
                     "description": "Correlation IDs can be used to create a reference to related data in other repositories (especially to the system of record).\n\nThey express an \"identity\" / \"equals\" / \"mappable\" relationship to the target ID.\n\nIf a \"part of\" relationship needs to be expressed, use the `partOfGroups` assignment instead.\n\nMUST be a valid [Correlation ID](../concepts/identifiers.md#correlation-id).",
                     "items": {
                         "type": "string",
-                        "pattern": "^([a-z0-9]+(?:[.][a-z0-9]+)*):([a-zA-Z0-9._\\-\\/]+):([a-zA-Z0-9._\\-\\/]+)$",
-                        "maxLength": 255
+                        "pattern": "^([a-z0-9]+(?:[.][a-z0-9]+)*):([a-zA-Z0-9._\\-\\/]+):([^\\n\\r]+)$",
+                        "maxLength": 4096
                     },
                     "examples": [
                         [
@@ -6658,17 +6820,34 @@
             "type": "object",
             "title": "Vendor",
             "x-ums-type": "root",
-            "description": "The vendor of a product or a package, usually a corporation or a customer / user.\n\nThe vendor of a `Package` is the authoritative statement of the current ownership attribution for the content of the Package.\nIt is independent of the namespaces of the resource ORD IDs and MUST NOT be derived from them.\nThe vendor of a `Product` is the owner of the product.\n\nIf ownership of the Package contents is attributed to the customer / user of the described system, `customer:vendor:Customer:` MUST be used as vendor.\n\nEvery Vendor ORD ID contains its [vendor namespace](../concepts/identifiers.md#vendor-namespace).\nThe `Vendor` entity provides more details about that vendor namespace.\nExactly one `Vendor` ORD entity MUST describe each vendor namespace.\n\nFor example: The only correct value for a SAP vendor reference is `sap:vendor:SAP:`.",
+            "description": "The vendor of a product or a package, usually a corporation or a customer / user.\n\nThe vendor of a `Package` is the authoritative statement of the current ownership attribution for the content of the Package.\nIt is independent of the namespaces of the resource ORD IDs and MUST NOT be derived from them.\nThe vendor of a `Product` is the owner of the product.\n\nIf ownership of the Package contents is attributed to the customer / user of the described system, `customer:vendor:Customer:` MUST be used as vendor.\n\nA Vendor can be registered either under its [vendor namespace](../concepts/identifiers.md#vendor-namespace)\nor under an [authority namespace](../concepts/identifiers.md#authority-namespace).\nThe namespace of the Vendor ORD ID identifies the authority that registers the Vendor entity.\nA vendor namespace acts as its own authority when it is used as the namespace of a Vendor ORD ID.\n\nA Vendor MAY declare multiple vendor namespaces for which it is responsible through `vendorNamespaces`.\nA Vendor registered under a vendor namespace implies that vendor namespace;\nif it declares `vendorNamespaces`, the array MUST include the namespace of its ORD ID.\n\nEach declared or implied vendor namespace MUST resolve to exactly one Vendor entity in an ORD aggregate.\nThe authority that registers the Vendor entity is responsible for ensuring this uniqueness.\n\nFor example, the SAP Vendor is `sap:vendor:SAP:`. An authority-registered partner Vendor can use\n`example.partners:vendor:partner-123:`.",
             "properties": {
                 "ordId": {
                     "type": "string",
                     "description": "The ORD ID is a stable, globally unique ID for ORD resources or taxonomy.\n\nIt MUST be a valid [ORD ID](../concepts/identifiers.md#ord-id) of the appropriate ORD type.",
-                    "pattern": "^([a-z0-9]+):(vendor):([a-zA-Z0-9._\\-]+):()$",
+                    "pattern": "^([a-z0-9]+(?:[.][a-z0-9]+)?):(vendor):([a-zA-Z0-9._\\-]+):()$",
                     "maxLength": 255,
                     "examples": [
                         "sap:vendor:SAP:",
                         "customer:vendor:Customer:",
-                        "microsoft:vendor:Microsoft:"
+                        "example.partners:vendor:partner-123:"
+                    ]
+                },
+                "vendorNamespaces": {
+                    "type": "array",
+                    "x-introduced-in-version": "1.18.0",
+                    "description": "Optional list of top-level vendor namespaces for which this Vendor is responsible.\n\nEach entry MUST be a valid [vendor namespace](../concepts/identifiers.md#vendor-namespace).\nWhen provided, the list MUST be non-empty and MUST NOT contain duplicate entries.\nWhen the Vendor ORD ID uses a vendor namespace, this list, if provided, MUST include that namespace.\nWhen the Vendor ORD ID uses an authority namespace, this list identifies the vendor namespaces independently\nof the authority namespace.\n\nIf this property is absent, an authority-registered Vendor makes no vendor namespace claim.\nThe Vendor remains globally identified by its ORD ID and its ownership attribution is expressed through\nreferences from `Package.vendor` or `Product.vendor`.",
+                    "items": {
+                        "type": "string",
+                        "pattern": "^[a-z0-9]+$"
+                    },
+                    "minItems": 1,
+                    "uniqueItems": true,
+                    "examples": [
+                        [
+                            "partner123",
+                            "partner456"
+                        ]
                     ]
                 },
                 "title": {
@@ -6685,8 +6864,8 @@
                     "description": "Correlation IDs can be used to create a reference to related data in other repositories (especially to the system of record).\n\nThey express an \"identity\" / \"equals\" / \"mappable\" relationship to the target ID.\n\nIf a \"part of\" relationship needs to be expressed, use the `partOfGroups` assignment instead.\n\nMUST be a valid [Correlation ID](../concepts/identifiers.md#correlation-id).",
                     "items": {
                         "type": "string",
-                        "pattern": "^([a-z0-9]+(?:[.][a-z0-9]+)*):([a-zA-Z0-9._\\-\\/]+):([a-zA-Z0-9._\\-\\/]+)$",
-                        "maxLength": 255
+                        "pattern": "^([a-z0-9]+(?:[.][a-z0-9]+)*):([a-zA-Z0-9._\\-\\/]+):([^\\n\\r]+)$",
+                        "maxLength": 4096
                     },
                     "examples": [
                         [
@@ -6702,7 +6881,7 @@
                     "description": "Optional list of partner vendors, referenced through their ORD ID.\n\nMUST be a valid reference to a [Vendor](#vendor) ORD ID.\n\nThis property can be used to indicate partnership relations between vendors.",
                     "items": {
                         "type": "string",
-                        "pattern": "^([a-z0-9]+(?:[.][a-z0-9]+)*):(vendor):([a-zA-Z0-9._\\-]+):()$",
+                        "pattern": "^([a-z0-9]+(?:[.][a-z0-9]+)?):(vendor):([a-zA-Z0-9._\\-]+):()$",
                         "x-association-target": [
                             "#/definitions/Vendor/ordId"
                         ]
@@ -7166,7 +7345,8 @@
                     "type": "string",
                     "x-introduced-in-version": "1.2.1",
                     "description": "Optional local ID for the system instance, as known by the described system.\n\nIn case of multi-tenant systems, it is equivalent to the local tenant id.\nThis is the same identity that can be passed as the `Local-Tenant-Id` header in the\n[`open`](../../spec-extensions/access-strategies/open.md#local-tenant-id) and\n[`basic-auth`](../../spec-extensions/access-strategies/basic-auth.md#local-tenant-id) access strategies.",
-                    "maxLength": 255,
+                    "pattern": "^[^\\n\\r]*$",
+                    "maxLength": 4096,
                     "examples": [
                         "LocalTenantId123"
                     ]
@@ -7185,8 +7365,8 @@
                     "description": "Correlation IDs can be used to create a reference to related data in other repositories (especially to the system of record).\n\nThey express an \"identity\" / \"equals\" / \"mappable\" relationship to the target ID.\n\nIf a \"part of\" relationship needs to be expressed, use the `partOfGroups` assignment instead.\n\nMUST be a valid [Correlation ID](../concepts/identifiers.md#correlation-id).",
                     "items": {
                         "type": "string",
-                        "pattern": "^([a-z0-9]+(?:[.][a-z0-9]+)*):([a-zA-Z0-9._\\-\\/]+):([a-zA-Z0-9._\\-\\/]+)$",
-                        "maxLength": 255
+                        "pattern": "^([a-z0-9]+(?:[.][a-z0-9]+)*):([a-zA-Z0-9._\\-\\/]+):([^\\n\\r]+)$",
+                        "maxLength": 4096
                     },
                     "examples": [
                         [
@@ -7240,8 +7420,8 @@
                     "description": "Correlation IDs can be used to create a reference to related data in other repositories (especially to the system of record).\n\nThey express an \"identity\" / \"equals\" / \"mappable\" relationship to the target ID.\n\nIf a \"part of\" relationship needs to be expressed, use the `partOfGroups` assignment instead.\n\nMUST be a valid [Correlation ID](../concepts/identifiers.md#correlation-id).",
                     "items": {
                         "type": "string",
-                        "pattern": "^([a-z0-9]+(?:[.][a-z0-9]+)*):([a-zA-Z0-9._\\-\\/]+):([a-zA-Z0-9._\\-\\/]+)$",
-                        "maxLength": 255
+                        "pattern": "^([a-z0-9]+(?:[.][a-z0-9]+)*):([a-zA-Z0-9._\\-\\/]+):([^\\n\\r]+)$",
+                        "maxLength": 4096
                     },
                     "examples": [
                         [
@@ -7302,8 +7482,8 @@
                     "description": "Correlation IDs can be used to create a reference to related data in other repositories (especially to the system of record).\n\nThey express an \"identity\" / \"equals\" / \"mappable\" relationship to the target ID.\n\nIf a \"part of\" relationship needs to be expressed, use the `partOfGroups` assignment instead.\n\nMUST be a valid [Correlation ID](../concepts/identifiers.md#correlation-id).",
                     "items": {
                         "type": "string",
-                        "pattern": "^([a-z0-9]+(?:[.][a-z0-9]+)*):([a-zA-Z0-9._\\-\\/]+):([a-zA-Z0-9._\\-\\/]+)$",
-                        "maxLength": 255
+                        "pattern": "^([a-z0-9]+(?:[.][a-z0-9]+)*):([a-zA-Z0-9._\\-\\/]+):([^\\n\\r]+)$",
+                        "maxLength": 4096
                     },
                     "examples": []
                 },
@@ -7514,8 +7694,8 @@
                     "description": "Correlation IDs can be used to create a reference to related data in other repositories (especially to the system of record).\n\nThey express an \"identity\" / \"equals\" / \"mappable\" relationship to the target ID.\n\nIf a \"part of\" relationship needs to be expressed, use the `partOfGroups` assignment instead.\n\nMUST be a valid [Correlation ID](../concepts/identifiers.md#correlation-id).",
                     "items": {
                         "type": "string",
-                        "pattern": "^([a-z0-9]+(?:[.][a-z0-9]+)*):([a-zA-Z0-9._\\-\\/]+):([a-zA-Z0-9._\\-\\/]+)$",
-                        "maxLength": 255
+                        "pattern": "^([a-z0-9]+(?:[.][a-z0-9]+)*):([a-zA-Z0-9._\\-\\/]+):([^\\n\\r]+)$",
+                        "maxLength": 4096
                     },
                     "examples": [
                         [
@@ -7616,8 +7796,8 @@
                     "description": "Correlation IDs can be used to create a reference to related data in other repositories (especially to the system of record).\n\nThey express an \"identity\" / \"equals\" / \"mappable\" relationship to the target ID.\n\nIf a \"part of\" relationship needs to be expressed, use the `partOfGroups` assignment instead.\n\nMUST be a valid [Correlation ID](../concepts/identifiers.md#correlation-id).",
                     "items": {
                         "type": "string",
-                        "pattern": "^([a-z0-9]+(?:[.][a-z0-9]+)*):([a-zA-Z0-9._\\-\\/]+):([a-zA-Z0-9._\\-\\/]+)$",
-                        "maxLength": 255
+                        "pattern": "^([a-z0-9]+(?:[.][a-z0-9]+)*):([a-zA-Z0-9._\\-\\/]+):([^\\n\\r]+)$",
+                        "maxLength": 4096
                     },
                     "examples": [
                         [
@@ -7988,8 +8168,8 @@
             "properties": {
                 "correlationId": {
                     "type": "string",
-                    "pattern": "^([a-z0-9]+(?:[.][a-z0-9]+)*):([a-zA-Z0-9._\\-\\/]+):([a-zA-Z0-9._\\-\\/]+)$",
-                    "maxLength": 255,
+                    "pattern": "^([a-z0-9]+(?:[.][a-z0-9]+)*):([a-zA-Z0-9._\\-\\/]+):([^\\n\\r]+)$",
+                    "maxLength": 4096,
                     "examples": [
                         "sap.csnexposure:entity:Attachment"
                     ]
@@ -8244,7 +8424,7 @@
             "type": "object",
             "title": "Tombstone",
             "x-ums-type": "ignore",
-            "description": "A tombstone indicates that a previously published ORD resource or taxonomy has been removed / decommissioned / archived.\nThis MUST be indicated explicitly, so ORD aggregators and consumers can learn about the removal.\n\nExactly one of the IDs MUST be provided to state which ORD resource or taxonomy item the Tombstone addresses.\n\nThe tombstone MUST be kept sufficiently long (at least 31 days) so that all ORD aggregators can learn about the tombstone.",
+            "description": "A tombstone indicates that a previously published ORD resource or taxonomy has been removed / decommissioned / archived.\nThis MUST be indicated explicitly, so ORD aggregators and consumers can learn about the removal.\n\nExactly one of `ordId`, `groupId`, or `groupTypeId` MUST be present to state which ORD resource or taxonomy item the Tombstone addresses.\nThe other two properties MUST be absent.\n\nThe tombstone MUST be kept sufficiently long (at least 31 days) so that all ORD aggregators can learn about the tombstone.",
             "properties": {
                 "ordId": {
                     "type": "string",
@@ -8308,6 +8488,23 @@
             "required": [
                 "removalDate"
             ],
+            "oneOf": [
+                {
+                    "required": [
+                        "ordId"
+                    ]
+                },
+                {
+                    "required": [
+                        "groupId"
+                    ]
+                },
+                {
+                    "required": [
+                        "groupTypeId"
+                    ]
+                }
+            ],
             "examples": [
                 {
                     "ordId": "sap.s4:apiResource:API_RFQ_PROCESS_SRV:v2",
@@ -8335,8 +8532,9 @@
                 "localId": {
                     "type": "string",
                     "x-introduced-in-version": "1.2.1",
-                    "description": "The locally unique ID under which this resource can be looked up / resolved in the described system itself.\nUnlike the ORD ID it's not globally unique, but it may be useful to document the original ID / technical name.\n\nIt MAY also be used as the `<resourceName>` fragment in the ORD ID, IF it can fulfill the charset and length limitations within the ORD ID.\nBut since this is not always possible, no assumptions MUST be made about the local ID being the same as the `<resourceName>` fragment in the ORD ID.",
-                    "maxLength": 255,
+                    "description": "The locally unique ID under which this resource can be looked up / resolved in the described system itself.\nUnlike the ORD ID it's not globally unique, but it may be useful to document the original ID / technical name.\n\nIt MAY also be used as the `<resourceName>` fragment in the ORD ID, IF it can fulfill the charset and length limitations within the ORD ID.\nBut since this is not always possible, no assumptions MUST be made about the local ID being the same as the `<resourceName>` fragment in the ORD ID.\n\nThe local ID is defined by the described system.\nIt MUST NOT contain line breaks or exceed 4096 characters.",
+                    "pattern": "^[^\\n\\r]*$",
+                    "maxLength": 4096,
                     "examples": []
                 },
                 "correlationIds": {
@@ -8344,8 +8542,8 @@
                     "description": "Correlation IDs can be used to create a reference to related data in other repositories (especially to the system of record).\n\nThey express an \"identity\" / \"equals\" / \"mappable\" relationship to the target ID.\n\nIf a \"part of\" relationship needs to be expressed, use the `partOfGroups` assignment instead.\n\nMUST be a valid [Correlation ID](../concepts/identifiers.md#correlation-id).",
                     "items": {
                         "type": "string",
-                        "pattern": "^([a-z0-9]+(?:[.][a-z0-9]+)*):([a-zA-Z0-9._\\-\\/]+):([a-zA-Z0-9._\\-\\/]+)$",
-                        "maxLength": 255
+                        "pattern": "^([a-z0-9]+(?:[.][a-z0-9]+)*):([a-zA-Z0-9._\\-\\/]+):([^\\n\\r]+)$",
+                        "maxLength": 4096
                     },
                     "examples": []
                 },

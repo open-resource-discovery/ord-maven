@@ -49,6 +49,7 @@ import java.util.List;
   "relatedEntityTypes",
   "exposedApiResources",
   "integrationDependencies",
+  "definitions",
   "links",
   "tags",
   "labels",
@@ -74,10 +75,13 @@ public class Agent {
    * It MAY also be used as the `<resourceName>` fragment in the ORD ID, IF it can fulfill the charset and length limitations within the ORD ID.
    * But since this is not always possible, no assumptions MUST be made about the local ID being the same as the `<resourceName>` fragment in the ORD ID.
    *
+   * The local ID is defined by the described system.
+   * It MUST NOT contain line breaks or exceed 4096 characters.
+   *
    */
   @JsonProperty("localId")
   @JsonPropertyDescription(
-      "The locally unique ID under which this resource can be looked up / resolved in the described system itself.\nUnlike the ORD ID it's not globally unique, but it may be useful to document the original ID / technical name.\n\nIt MAY also be used as the `<resourceName>` fragment in the ORD ID, IF it can fulfill the charset and length limitations within the ORD ID.\nBut since this is not always possible, no assumptions MUST be made about the local ID being the same as the `<resourceName>` fragment in the ORD ID.")
+      "The locally unique ID under which this resource can be looked up / resolved in the described system itself.\nUnlike the ORD ID it's not globally unique, but it may be useful to document the original ID / technical name.\n\nIt MAY also be used as the `<resourceName>` fragment in the ORD ID, IF it can fulfill the charset and length limitations within the ORD ID.\nBut since this is not always possible, no assumptions MUST be made about the local ID being the same as the `<resourceName>` fragment in the ORD ID.\n\nThe local ID is defined by the described system.\nIt MUST NOT contain line breaks or exceed 4096 characters.")
   private String localId;
   /**
    * Correlation IDs can be used to create a reference to related data in other repositories (especially to the system of record).
@@ -418,6 +422,25 @@ public class Agent {
       "Optional list of integration dependencies that the agent relies on.\n\nMUST be a valid reference to an [Integration Dependency](#integration-dependency) ORD ID.")
   private List<String> integrationDependencies;
   /**
+   * Optional list of machine-readable definitions that describe the Agent itself, independently of its exposed API protocols.
+   * All entries MUST describe the same Agent; different types MAY provide complementary information.
+   *
+   * The entry without a `purpose` value is the primary/default definition for its `type`, `mediaType`, and effective `visibility`;
+   * consumers that don't filter by `purpose` MUST fall back to it.
+   * There SHOULD be exactly one such default per `type`, `mediaType`, and effective `visibility` combination.
+   * The combination of `type`, `mediaType`, `purpose`, and effective `visibility` MUST be unique within the list.
+   *
+   * A2A Agent Cards MUST be provided through the exposed API Resource's `resourceDefinitions`.
+   *
+   * Changes to pre-delivered definitions MUST increment the Agent's `version`.
+   * Runtime customizations follow [Versioning and Lifecycle](../concepts/versioning-and-lifecycle.md#the-version-field).
+   *
+   */
+  @JsonProperty("definitions")
+  @JsonPropertyDescription(
+      "Optional list of machine-readable definitions that describe the Agent itself, independently of its exposed API protocols.\nAll entries MUST describe the same Agent; different types MAY provide complementary information.\n\nThe entry without a `purpose` value is the primary/default definition for its `type`, `mediaType`, and effective `visibility`;\nconsumers that don't filter by `purpose` MUST fall back to it.\nThere SHOULD be exactly one such default per `type`, `mediaType`, and effective `visibility` combination.\nThe combination of `type`, `mediaType`, `purpose`, and effective `visibility` MUST be unique within the list.\n\nA2A Agent Cards MUST be provided through the exposed API Resource's `resourceDefinitions`.\n\nChanges to pre-delivered definitions MUST increment the Agent's `version`.\nRuntime customizations follow [Versioning and Lifecycle](../concepts/versioning-and-lifecycle.md#the-version-field).")
+  private List<AgentDefinition> definitions;
+  /**
    * Generic Links with arbitrary meaning and content.
    *
    */
@@ -521,6 +544,9 @@ public class Agent {
    * It MAY also be used as the `<resourceName>` fragment in the ORD ID, IF it can fulfill the charset and length limitations within the ORD ID.
    * But since this is not always possible, no assumptions MUST be made about the local ID being the same as the `<resourceName>` fragment in the ORD ID.
    *
+   * The local ID is defined by the described system.
+   * It MUST NOT contain line breaks or exceed 4096 characters.
+   *
    */
   @JsonProperty("localId")
   public String getLocalId() {
@@ -533,6 +559,9 @@ public class Agent {
    *
    * It MAY also be used as the `<resourceName>` fragment in the ORD ID, IF it can fulfill the charset and length limitations within the ORD ID.
    * But since this is not always possible, no assumptions MUST be made about the local ID being the same as the `<resourceName>` fragment in the ORD ID.
+   *
+   * The local ID is defined by the described system.
+   * It MUST NOT contain line breaks or exceed 4096 characters.
    *
    */
   @JsonProperty("localId")
@@ -1406,6 +1435,51 @@ public class Agent {
   }
 
   /**
+   * Optional list of machine-readable definitions that describe the Agent itself, independently of its exposed API protocols.
+   * All entries MUST describe the same Agent; different types MAY provide complementary information.
+   *
+   * The entry without a `purpose` value is the primary/default definition for its `type`, `mediaType`, and effective `visibility`;
+   * consumers that don't filter by `purpose` MUST fall back to it.
+   * There SHOULD be exactly one such default per `type`, `mediaType`, and effective `visibility` combination.
+   * The combination of `type`, `mediaType`, `purpose`, and effective `visibility` MUST be unique within the list.
+   *
+   * A2A Agent Cards MUST be provided through the exposed API Resource's `resourceDefinitions`.
+   *
+   * Changes to pre-delivered definitions MUST increment the Agent's `version`.
+   * Runtime customizations follow [Versioning and Lifecycle](../concepts/versioning-and-lifecycle.md#the-version-field).
+   *
+   */
+  @JsonProperty("definitions")
+  public List<AgentDefinition> getDefinitions() {
+    return definitions;
+  }
+
+  /**
+   * Optional list of machine-readable definitions that describe the Agent itself, independently of its exposed API protocols.
+   * All entries MUST describe the same Agent; different types MAY provide complementary information.
+   *
+   * The entry without a `purpose` value is the primary/default definition for its `type`, `mediaType`, and effective `visibility`;
+   * consumers that don't filter by `purpose` MUST fall back to it.
+   * There SHOULD be exactly one such default per `type`, `mediaType`, and effective `visibility` combination.
+   * The combination of `type`, `mediaType`, `purpose`, and effective `visibility` MUST be unique within the list.
+   *
+   * A2A Agent Cards MUST be provided through the exposed API Resource's `resourceDefinitions`.
+   *
+   * Changes to pre-delivered definitions MUST increment the Agent's `version`.
+   * Runtime customizations follow [Versioning and Lifecycle](../concepts/versioning-and-lifecycle.md#the-version-field).
+   *
+   */
+  @JsonProperty("definitions")
+  public void setDefinitions(List<AgentDefinition> definitions) {
+    this.definitions = definitions;
+  }
+
+  public Agent withDefinitions(List<AgentDefinition> definitions) {
+    this.definitions = definitions;
+    return this;
+  }
+
+  /**
    * Generic Links with arbitrary meaning and content.
    *
    */
@@ -1688,6 +1762,10 @@ public class Agent {
     sb.append('=');
     sb.append(((this.integrationDependencies == null) ? "<null>" : this.integrationDependencies));
     sb.append(',');
+    sb.append("definitions");
+    sb.append('=');
+    sb.append(((this.definitions == null) ? "<null>" : this.definitions));
+    sb.append(',');
     sb.append("links");
     sb.append('=');
     sb.append(((this.links == null) ? "<null>" : this.links));
@@ -1733,6 +1811,7 @@ public class Agent {
     result = ((result * 31) + ((this.disabled == null) ? 0 : this.disabled.hashCode()));
     result = ((result * 31) + ((this.links == null) ? 0 : this.links.hashCode()));
     result = ((result * 31) + ((this.minSystemVersion == null) ? 0 : this.minSystemVersion.hashCode()));
+    result = ((result * 31) + ((this.definitions == null) ? 0 : this.definitions.hashCode()));
     result = ((result * 31) + ((this.visibility == null) ? 0 : this.visibility.hashCode()));
     result = ((result * 31)
         + ((this.integrationDependencies == null) ? 0 : this.integrationDependencies.hashCode()));
@@ -1760,184 +1839,194 @@ public class Agent {
       return false;
     }
     Agent rhs = ((Agent) other);
-    return (((((((((((((((((((((((((((((((((this.deprecationDate == rhs.deprecationDate)
-                                                                                                                                    || ((this
+    return ((((((((((((((((((((((((((((((((((this.deprecationDate == rhs.deprecationDate)
+                                                                                                                                        || ((this
+                                                                                                                                                    .deprecationDate
+                                                                                                                                                != null)
+                                                                                                                                            && this
                                                                                                                                                 .deprecationDate
-                                                                                                                                            != null)
-                                                                                                                                        && this
-                                                                                                                                            .deprecationDate
-                                                                                                                                            .equals(
-                                                                                                                                                rhs.deprecationDate)))
-                                                                                                                                && ((this
-                                                                                                                                            .lineOfBusiness
-                                                                                                                                        == rhs.lineOfBusiness)
-                                                                                                                                    || ((this
+                                                                                                                                                .equals(
+                                                                                                                                                    rhs.deprecationDate)))
+                                                                                                                                    && ((this
                                                                                                                                                 .lineOfBusiness
+                                                                                                                                            == rhs.lineOfBusiness)
+                                                                                                                                        || ((this
+                                                                                                                                                    .lineOfBusiness
+                                                                                                                                                != null)
+                                                                                                                                            && this
+                                                                                                                                                .lineOfBusiness
+                                                                                                                                                .equals(
+                                                                                                                                                    rhs.lineOfBusiness))))
+                                                                                                                                && ((this
+                                                                                                                                            .successors
+                                                                                                                                        == rhs.successors)
+                                                                                                                                    || ((this
+                                                                                                                                                .successors
                                                                                                                                             != null)
                                                                                                                                         && this
-                                                                                                                                            .lineOfBusiness
-                                                                                                                                            .equals(
-                                                                                                                                                rhs.lineOfBusiness))))
-                                                                                                                            && ((this
-                                                                                                                                        .successors
-                                                                                                                                    == rhs.successors)
-                                                                                                                                || ((this
                                                                                                                                             .successors
+                                                                                                                                            .equals(
+                                                                                                                                                rhs.successors))))
+                                                                                                                            && ((this
+                                                                                                                                        .description
+                                                                                                                                    == rhs.description)
+                                                                                                                                || ((this
+                                                                                                                                            .description
                                                                                                                                         != null)
                                                                                                                                     && this
-                                                                                                                                        .successors
-                                                                                                                                        .equals(
-                                                                                                                                            rhs.successors))))
-                                                                                                                        && ((this
-                                                                                                                                    .description
-                                                                                                                                == rhs.description)
-                                                                                                                            || ((this
                                                                                                                                         .description
+                                                                                                                                        .equals(
+                                                                                                                                            rhs.description))))
+                                                                                                                        && ((this
+                                                                                                                                    .partOfPackage
+                                                                                                                                == rhs.partOfPackage)
+                                                                                                                            || ((this
+                                                                                                                                        .partOfPackage
                                                                                                                                     != null)
                                                                                                                                 && this
-                                                                                                                                    .description
-                                                                                                                                    .equals(
-                                                                                                                                        rhs.description))))
-                                                                                                                    && ((this
-                                                                                                                                .partOfPackage
-                                                                                                                            == rhs.partOfPackage)
-                                                                                                                        || ((this
                                                                                                                                     .partOfPackage
+                                                                                                                                    .equals(
+                                                                                                                                        rhs.partOfPackage))))
+                                                                                                                    && ((this
+                                                                                                                                .industry
+                                                                                                                            == rhs.industry)
+                                                                                                                        || ((this
+                                                                                                                                    .industry
                                                                                                                                 != null)
                                                                                                                             && this
-                                                                                                                                .partOfPackage
-                                                                                                                                .equals(
-                                                                                                                                    rhs.partOfPackage))))
-                                                                                                                && ((this
-                                                                                                                            .industry
-                                                                                                                        == rhs.industry)
-                                                                                                                    || ((this
                                                                                                                                 .industry
+                                                                                                                                .equals(
+                                                                                                                                    rhs.industry))))
+                                                                                                                && ((this
+                                                                                                                            .title
+                                                                                                                        == rhs.title)
+                                                                                                                    || ((this
+                                                                                                                                .title
                                                                                                                             != null)
                                                                                                                         && this
-                                                                                                                            .industry
-                                                                                                                            .equals(
-                                                                                                                                rhs.industry))))
-                                                                                                            && ((this
-                                                                                                                        .title
-                                                                                                                    == rhs.title)
-                                                                                                                || ((this
                                                                                                                             .title
+                                                                                                                            .equals(
+                                                                                                                                rhs.title))))
+                                                                                                            && ((this
+                                                                                                                        .ordId
+                                                                                                                    == rhs.ordId)
+                                                                                                                || ((this
+                                                                                                                            .ordId
                                                                                                                         != null)
                                                                                                                     && this
-                                                                                                                        .title
-                                                                                                                        .equals(
-                                                                                                                            rhs.title))))
-                                                                                                        && ((this
-                                                                                                                    .ordId
-                                                                                                                == rhs.ordId)
-                                                                                                            || ((this
                                                                                                                         .ordId
+                                                                                                                        .equals(
+                                                                                                                            rhs.ordId))))
+                                                                                                        && ((this
+                                                                                                                    .localId
+                                                                                                                == rhs.localId)
+                                                                                                            || ((this
+                                                                                                                        .localId
                                                                                                                     != null)
                                                                                                                 && this
-                                                                                                                    .ordId
-                                                                                                                    .equals(
-                                                                                                                        rhs.ordId))))
-                                                                                                    && ((this
-                                                                                                                .localId
-                                                                                                            == rhs.localId)
-                                                                                                        || ((this
                                                                                                                     .localId
+                                                                                                                    .equals(
+                                                                                                                        rhs.localId))))
+                                                                                                    && ((this
+                                                                                                                .policyLevels
+                                                                                                            == rhs.policyLevels)
+                                                                                                        || ((this
+                                                                                                                    .policyLevels
                                                                                                                 != null)
                                                                                                             && this
-                                                                                                                .localId
-                                                                                                                .equals(
-                                                                                                                    rhs.localId))))
-                                                                                                && ((this
-                                                                                                            .policyLevels
-                                                                                                        == rhs.policyLevels)
-                                                                                                    || ((this
                                                                                                                 .policyLevels
+                                                                                                                .equals(
+                                                                                                                    rhs.policyLevels))))
+                                                                                                && ((this
+                                                                                                            .correlationIds
+                                                                                                        == rhs.correlationIds)
+                                                                                                    || ((this
+                                                                                                                .correlationIds
                                                                                                             != null)
                                                                                                         && this
-                                                                                                            .policyLevels
-                                                                                                            .equals(
-                                                                                                                rhs.policyLevels))))
-                                                                                            && ((this
-                                                                                                        .correlationIds
-                                                                                                    == rhs.correlationIds)
-                                                                                                || ((this
                                                                                                             .correlationIds
+                                                                                                            .equals(
+                                                                                                                rhs.correlationIds))))
+                                                                                            && ((this
+                                                                                                        .responsible
+                                                                                                    == rhs.responsible)
+                                                                                                || ((this
+                                                                                                            .responsible
                                                                                                         != null)
                                                                                                     && this
-                                                                                                        .correlationIds
-                                                                                                        .equals(
-                                                                                                            rhs.correlationIds))))
-                                                                                        && ((this
-                                                                                                    .responsible
-                                                                                                == rhs.responsible)
-                                                                                            || ((this
                                                                                                         .responsible
+                                                                                                        .equals(
+                                                                                                            rhs.responsible))))
+                                                                                        && ((this
+                                                                                                    .releaseStatus
+                                                                                                == rhs.releaseStatus)
+                                                                                            || ((this
+                                                                                                        .releaseStatus
                                                                                                     != null)
                                                                                                 && this
-                                                                                                    .responsible
-                                                                                                    .equals(
-                                                                                                        rhs.responsible))))
-                                                                                    && ((this
-                                                                                                .releaseStatus
-                                                                                            == rhs.releaseStatus)
-                                                                                        || ((this
                                                                                                     .releaseStatus
+                                                                                                    .equals(
+                                                                                                        rhs.releaseStatus))))
+                                                                                    && ((this
+                                                                                                .relatedEntityTypes
+                                                                                            == rhs.relatedEntityTypes)
+                                                                                        || ((this
+                                                                                                    .relatedEntityTypes
                                                                                                 != null)
                                                                                             && this
-                                                                                                .releaseStatus
-                                                                                                .equals(
-                                                                                                    rhs.releaseStatus))))
-                                                                                && ((this
-                                                                                            .relatedEntityTypes
-                                                                                        == rhs.relatedEntityTypes)
-                                                                                    || ((this
                                                                                                 .relatedEntityTypes
+                                                                                                .equals(
+                                                                                                    rhs.relatedEntityTypes))))
+                                                                                && ((this
+                                                                                            .exposedApiResources
+                                                                                        == rhs.exposedApiResources)
+                                                                                    || ((this
+                                                                                                .exposedApiResources
                                                                                             != null)
                                                                                         && this
-                                                                                            .relatedEntityTypes
-                                                                                            .equals(
-                                                                                                rhs.relatedEntityTypes))))
-                                                                            && ((this
-                                                                                        .exposedApiResources
-                                                                                    == rhs.exposedApiResources)
-                                                                                || ((this
                                                                                             .exposedApiResources
+                                                                                            .equals(
+                                                                                                rhs.exposedApiResources))))
+                                                                            && ((this
+                                                                                        .disabled
+                                                                                    == rhs.disabled)
+                                                                                || ((this
+                                                                                            .disabled
                                                                                         != null)
                                                                                     && this
-                                                                                        .exposedApiResources
-                                                                                        .equals(
-                                                                                            rhs.exposedApiResources))))
-                                                                        && ((this
-                                                                                    .disabled
-                                                                                == rhs.disabled)
-                                                                            || ((this
                                                                                         .disabled
+                                                                                        .equals(
+                                                                                            rhs.disabled))))
+                                                                        && ((this
+                                                                                    .links
+                                                                                == rhs.links)
+                                                                            || ((this
+                                                                                        .links
                                                                                     != null)
                                                                                 && this
-                                                                                    .disabled
-                                                                                    .equals(
-                                                                                        rhs.disabled))))
-                                                                    && ((this
-                                                                                .links
-                                                                            == rhs.links)
-                                                                        || ((this
                                                                                     .links
+                                                                                    .equals(
+                                                                                        rhs.links))))
+                                                                    && ((this
+                                                                                .minSystemVersion
+                                                                            == rhs.minSystemVersion)
+                                                                        || ((this
+                                                                                    .minSystemVersion
                                                                                 != null)
                                                                             && this
-                                                                                .links
-                                                                                .equals(
-                                                                                    rhs.links))))
-                                                                && ((this
-                                                                            .minSystemVersion
-                                                                        == rhs.minSystemVersion)
-                                                                    || ((this
                                                                                 .minSystemVersion
+                                                                                .equals(
+                                                                                    rhs.minSystemVersion))))
+                                                                && ((this
+                                                                            .definitions
+                                                                        == rhs.definitions)
+                                                                    || ((this
+                                                                                .definitions
                                                                             != null)
                                                                         && this
-                                                                            .minSystemVersion
+                                                                            .definitions
                                                                             .equals(
-                                                                                rhs.minSystemVersion))))
+                                                                                rhs.definitions))))
                                                             && ((this
                                                                         .visibility
                                                                     == rhs.visibility)

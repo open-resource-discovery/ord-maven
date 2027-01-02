@@ -72,10 +72,13 @@ public class Package {
    * It MAY also be used as the `<resourceName>` fragment in the ORD ID, IF it can fulfill the charset and length limitations within the ORD ID.
    * But since this is not always possible, no assumptions MUST be made about the local ID being the same as the `<resourceName>` fragment in the ORD ID.
    *
+   * The local ID is defined by the described system.
+   * It MUST NOT contain line breaks or exceed 4096 characters.
+   *
    */
   @JsonProperty("localId")
   @JsonPropertyDescription(
-      "The locally unique ID under which this resource can be looked up / resolved in the described system itself.\nUnlike the ORD ID it's not globally unique, but it may be useful to document the original ID / technical name.\n\nIt MAY also be used as the `<resourceName>` fragment in the ORD ID, IF it can fulfill the charset and length limitations within the ORD ID.\nBut since this is not always possible, no assumptions MUST be made about the local ID being the same as the `<resourceName>` fragment in the ORD ID.")
+      "The locally unique ID under which this resource can be looked up / resolved in the described system itself.\nUnlike the ORD ID it's not globally unique, but it may be useful to document the original ID / technical name.\n\nIt MAY also be used as the `<resourceName>` fragment in the ORD ID, IF it can fulfill the charset and length limitations within the ORD ID.\nBut since this is not always possible, no assumptions MUST be made about the local ID being the same as the `<resourceName>` fragment in the ORD ID.\n\nThe local ID is defined by the described system.\nIt MUST NOT contain line breaks or exceed 4096 characters.")
   private String localId;
   /**
    * Correlation IDs can be used to create a reference to related data in other repositories (especially to the system of record).
@@ -410,6 +413,9 @@ public class Package {
    * It MAY also be used as the `<resourceName>` fragment in the ORD ID, IF it can fulfill the charset and length limitations within the ORD ID.
    * But since this is not always possible, no assumptions MUST be made about the local ID being the same as the `<resourceName>` fragment in the ORD ID.
    *
+   * The local ID is defined by the described system.
+   * It MUST NOT contain line breaks or exceed 4096 characters.
+   *
    */
   @JsonProperty("localId")
   public String getLocalId() {
@@ -422,6 +428,9 @@ public class Package {
    *
    * It MAY also be used as the `<resourceName>` fragment in the ORD ID, IF it can fulfill the charset and length limitations within the ORD ID.
    * But since this is not always possible, no assumptions MUST be made about the local ID being the same as the `<resourceName>` fragment in the ORD ID.
+   *
+   * The local ID is defined by the described system.
+   * It MUST NOT contain line breaks or exceed 4096 characters.
    *
    */
   @JsonProperty("localId")

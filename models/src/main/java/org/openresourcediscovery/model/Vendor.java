@@ -4,7 +4,9 @@ import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import com.fasterxml.jackson.annotation.JsonPropertyDescription;
 import com.fasterxml.jackson.annotation.JsonPropertyOrder;
+import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import java.util.List;
+import java.util.Set;
 
 /**
  * Vendor
@@ -17,15 +19,33 @@ import java.util.List;
  *
  * If ownership of the Package contents is attributed to the customer / user of the described system, `customer:vendor:Customer:` MUST be used as vendor.
  *
- * Every Vendor ORD ID contains its [vendor namespace](../concepts/identifiers.md#vendor-namespace).
- * The `Vendor` entity provides more details about that vendor namespace.
- * Exactly one `Vendor` ORD entity MUST describe each vendor namespace.
+ * A Vendor can be registered either under its [vendor namespace](../concepts/identifiers.md#vendor-namespace)
+ * or under an [authority namespace](../concepts/identifiers.md#authority-namespace).
+ * The namespace of the Vendor ORD ID identifies the authority that registers the Vendor entity.
+ * A vendor namespace acts as its own authority when it is used as the namespace of a Vendor ORD ID.
  *
- * For example: The only correct value for a SAP vendor reference is `sap:vendor:SAP:`.
+ * A Vendor MAY declare multiple vendor namespaces for which it is responsible through `vendorNamespaces`.
+ * A Vendor registered under a vendor namespace implies that vendor namespace;
+ * if it declares `vendorNamespaces`, the array MUST include the namespace of its ORD ID.
+ *
+ * Each declared or implied vendor namespace MUST resolve to exactly one Vendor entity in an ORD aggregate.
+ * The authority that registers the Vendor entity is responsible for ensuring this uniqueness.
+ *
+ * For example, the SAP Vendor is `sap:vendor:SAP:`. An authority-registered partner Vendor can use
+ * `example.partners:vendor:partner-123:`.
  *
  */
 @JsonInclude(JsonInclude.Include.NON_NULL)
-@JsonPropertyOrder({"ordId", "title", "correlationIds", "partners", "tags", "labels", "documentationLabels"})
+@JsonPropertyOrder({
+  "ordId",
+  "vendorNamespaces",
+  "title",
+  "correlationIds",
+  "partners",
+  "tags",
+  "labels",
+  "documentationLabels"
+})
 public class Vendor {
 
   /**
@@ -39,6 +59,25 @@ public class Vendor {
   @JsonPropertyDescription(
       "The ORD ID is a stable, globally unique ID for ORD resources or taxonomy.\n\nIt MUST be a valid [ORD ID](../concepts/identifiers.md#ord-id) of the appropriate ORD type.")
   private String ordId;
+  /**
+   * Optional list of top-level vendor namespaces for which this Vendor is responsible.
+   *
+   * Each entry MUST be a valid [vendor namespace](../concepts/identifiers.md#vendor-namespace).
+   * When provided, the list MUST be non-empty and MUST NOT contain duplicate entries.
+   * When the Vendor ORD ID uses a vendor namespace, this list, if provided, MUST include that namespace.
+   * When the Vendor ORD ID uses an authority namespace, this list identifies the vendor namespaces independently
+   * of the authority namespace.
+   *
+   * If this property is absent, an authority-registered Vendor makes no vendor namespace claim.
+   * The Vendor remains globally identified by its ORD ID and its ownership attribution is expressed through
+   * references from `Package.vendor` or `Product.vendor`.
+   *
+   */
+  @JsonProperty("vendorNamespaces")
+  @JsonDeserialize(as = java.util.LinkedHashSet.class)
+  @JsonPropertyDescription(
+      "Optional list of top-level vendor namespaces for which this Vendor is responsible.\n\nEach entry MUST be a valid [vendor namespace](../concepts/identifiers.md#vendor-namespace).\nWhen provided, the list MUST be non-empty and MUST NOT contain duplicate entries.\nWhen the Vendor ORD ID uses a vendor namespace, this list, if provided, MUST include that namespace.\nWhen the Vendor ORD ID uses an authority namespace, this list identifies the vendor namespaces independently\nof the authority namespace.\n\nIf this property is absent, an authority-registered Vendor makes no vendor namespace claim.\nThe Vendor remains globally identified by its ORD ID and its ownership attribution is expressed through\nreferences from `Package.vendor` or `Product.vendor`.")
+  private Set<String> vendorNamespaces;
   /**
    * Human-readable title.
    *
@@ -163,6 +202,49 @@ public class Vendor {
 
   public Vendor withOrdId(String ordId) {
     this.ordId = ordId;
+    return this;
+  }
+
+  /**
+   * Optional list of top-level vendor namespaces for which this Vendor is responsible.
+   *
+   * Each entry MUST be a valid [vendor namespace](../concepts/identifiers.md#vendor-namespace).
+   * When provided, the list MUST be non-empty and MUST NOT contain duplicate entries.
+   * When the Vendor ORD ID uses a vendor namespace, this list, if provided, MUST include that namespace.
+   * When the Vendor ORD ID uses an authority namespace, this list identifies the vendor namespaces independently
+   * of the authority namespace.
+   *
+   * If this property is absent, an authority-registered Vendor makes no vendor namespace claim.
+   * The Vendor remains globally identified by its ORD ID and its ownership attribution is expressed through
+   * references from `Package.vendor` or `Product.vendor`.
+   *
+   */
+  @JsonProperty("vendorNamespaces")
+  public Set<String> getVendorNamespaces() {
+    return vendorNamespaces;
+  }
+
+  /**
+   * Optional list of top-level vendor namespaces for which this Vendor is responsible.
+   *
+   * Each entry MUST be a valid [vendor namespace](../concepts/identifiers.md#vendor-namespace).
+   * When provided, the list MUST be non-empty and MUST NOT contain duplicate entries.
+   * When the Vendor ORD ID uses a vendor namespace, this list, if provided, MUST include that namespace.
+   * When the Vendor ORD ID uses an authority namespace, this list identifies the vendor namespaces independently
+   * of the authority namespace.
+   *
+   * If this property is absent, an authority-registered Vendor makes no vendor namespace claim.
+   * The Vendor remains globally identified by its ORD ID and its ownership attribution is expressed through
+   * references from `Package.vendor` or `Product.vendor`.
+   *
+   */
+  @JsonProperty("vendorNamespaces")
+  public void setVendorNamespaces(Set<String> vendorNamespaces) {
+    this.vendorNamespaces = vendorNamespaces;
+  }
+
+  public Vendor withVendorNamespaces(Set<String> vendorNamespaces) {
+    this.vendorNamespaces = vendorNamespaces;
     return this;
   }
 
@@ -415,6 +497,10 @@ public class Vendor {
     sb.append('=');
     sb.append(((this.ordId == null) ? "<null>" : this.ordId));
     sb.append(',');
+    sb.append("vendorNamespaces");
+    sb.append('=');
+    sb.append(((this.vendorNamespaces == null) ? "<null>" : this.vendorNamespaces));
+    sb.append(',');
     sb.append("title");
     sb.append('=');
     sb.append(((this.title == null) ? "<null>" : this.title));
@@ -455,6 +541,7 @@ public class Vendor {
     result = ((result * 31) + ((this.correlationIds == null) ? 0 : this.correlationIds.hashCode()));
     result = ((result * 31) + ((this.title == null) ? 0 : this.title.hashCode()));
     result = ((result * 31) + ((this.ordId == null) ? 0 : this.ordId.hashCode()));
+    result = ((result * 31) + ((this.vendorNamespaces == null) ? 0 : this.vendorNamespaces.hashCode()));
     result = ((result * 31) + ((this.tags == null) ? 0 : this.tags.hashCode()));
     result = ((result * 31) + ((this.labels == null) ? 0 : this.labels.hashCode()));
     return result;
@@ -469,20 +556,24 @@ public class Vendor {
       return false;
     }
     Vendor rhs = ((Vendor) other);
-    return ((((((((this.documentationLabels == rhs.documentationLabels)
-                                || ((this.documentationLabels != null)
-                                    && this.documentationLabels.equals(
-                                        rhs.documentationLabels)))
-                            && ((this.partners == rhs.partners)
-                                || ((this.partners != null)
-                                    && this.partners.equals(rhs.partners))))
-                        && ((this.correlationIds == rhs.correlationIds)
-                            || ((this.correlationIds != null)
-                                && this.correlationIds.equals(rhs.correlationIds))))
-                    && ((this.title == rhs.title)
-                        || ((this.title != null) && this.title.equals(rhs.title))))
-                && ((this.ordId == rhs.ordId)
-                    || ((this.ordId != null) && this.ordId.equals(rhs.ordId))))
+    return (((((((((this.documentationLabels == rhs.documentationLabels)
+                                    || ((this.documentationLabels != null)
+                                        && this.documentationLabels.equals(
+                                            rhs.documentationLabels)))
+                                && ((this.partners == rhs.partners)
+                                    || ((this.partners != null)
+                                        && this.partners.equals(rhs.partners))))
+                            && ((this.correlationIds == rhs.correlationIds)
+                                || ((this.correlationIds != null)
+                                    && this.correlationIds.equals(
+                                        rhs.correlationIds))))
+                        && ((this.title == rhs.title)
+                            || ((this.title != null) && this.title.equals(rhs.title))))
+                    && ((this.ordId == rhs.ordId)
+                        || ((this.ordId != null) && this.ordId.equals(rhs.ordId))))
+                && ((this.vendorNamespaces == rhs.vendorNamespaces)
+                    || ((this.vendorNamespaces != null)
+                        && this.vendorNamespaces.equals(rhs.vendorNamespaces))))
             && ((this.tags == rhs.tags) || ((this.tags != null) && this.tags.equals(rhs.tags))))
         && ((this.labels == rhs.labels) || ((this.labels != null) && this.labels.equals(rhs.labels))));
   }
